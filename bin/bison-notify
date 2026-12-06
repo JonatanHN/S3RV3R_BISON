@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# bison-notify "mensaje" [quiet] — aviso opcional por Telegram para Bison Panel.
+# Configura ~/.config/bison/telegram.env con:  TG_TOKEN=<token de @BotFather>  y  TG_CHAT=<tu chat id>
+# © 2026 JonatanHN · Apache-2.0
+ENV="$HOME/.config/bison/telegram.env"
+mkdir -p "$HOME/.config/bison" && echo "$(date '+%F %T') $1" >> "$HOME/.config/bison/alerts.log"
+[ -f "$ENV" ] || exit 0
+. "$ENV"
+[ -n "${TG_TOKEN:-}" ] && [ -n "${TG_CHAT:-}" ] || exit 0
+SILENT=false; [ "${2:-}" = quiet ] && SILENT=true
+curl -s -m 15 "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \
+  --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$1" \
+  --data-urlencode "disable_notification=$SILENT" >/dev/null

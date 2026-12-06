@@ -1,0 +1,13 @@
+Bison Panel
+Copyright 2026 JonatanHN (https://github.com/JonatanHN)
+
+Este producto incluye software desarrollado por JonatanHN como parte de
+S3RV3R_BISON (https://github.com/JonatanHN/S3RV3R_BISON).
+
+Si redistribuyes este software o un trabajo derivado, conserva este aviso
+y los créditos del autor, tal como exige la sección 4(d) de la Licencia Apache 2.0.
+
+Dependencias de terceros (instaladas con npm, con sus propias licencias):
+  - qrcode       (MIT)
+  - svg-captcha  (MIT)
+  - pm2          (AGPL-3.0, se instala aparte de forma global y no se redistribuye aquí)

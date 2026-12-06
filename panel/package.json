@@ -1,0 +1,13 @@
+{
+  "name": "bison-panel",
+  "version": "1.0.0",
+  "description": "Panel web para administrar un servidor Termux/Android: PM2, runit, nginx y Cloudflare Tunnel.",
+  "author": "JonatanHN (https://github.com/JonatanHN)",
+  "license": "Apache-2.0",
+  "repository": "github:JonatanHN/S3RV3R_BISON",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "qrcode": "^1.5.4", "svg-captcha": "^1.4.0" }
+}

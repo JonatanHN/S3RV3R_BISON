@@ -1,0 +1,686 @@
+<!doctype html>
+<!-- Bison Panel · © 2026 JonatanHN (https://github.com/JonatanHN) · Apache-2.0 -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzJmODFmNyIgZD0iTTcgNDBDNyAzNiA5IDMyIDEyIDMwIDEzIDI3IDEzLjUgMjQuNSAxMyAyMS41IDE1LjUgMjMuNSAxNyAyNiAxNyAyOC41IDIwIDE5LjUgMjUgMTIuNSAzMS41IDExLjUgMzcgMTAuOCA0MSAxNCA0NCAxOCA0NyAyMS41IDUxIDIyLjUgNTQuNSAyNC41IDU3LjUgMjYuNSA1OC41IDMwIDU3LjUgMzMuNUw1OSA0Mi41IDU3IDQyLjUgNTYuMyAzNy41IDU1LjggNTNINTEuNkw1MC40IDQxLjhDNDYgNDMgNDEuNSA0MyAzNy4zIDQyTDM2LjQgNTMuNUgzMS44TDMwLjIgNDYuNiAyNy4yIDQ5LjYgMjQuNCA0Ny40IDIxLjQgNTAuNCAxOC44IDQ2LjggMTUuNiA0OSAxMy40IDQ1LjRDMTAuNiA0NS4yIDguNCA0My42IDcgNDEuNVoiLz48Y2lyY2xlIGN4PSIxMy4yIiBjeT0iMzUuMiIgcj0iMS41IiBmaWxsPSIjMGQxMTE3Ii8+PC9zdmc+"><title>Bison · Apps (PM2)</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e6e9ef;--mut:#8b93a5;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--ac:#58a6ff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 26px;border-bottom:1px solid var(--line);background:#0f1115e6;backdrop-filter:blur(8px)}
+h1{font-size:17px;margin:0}h1 span{color:var(--mut);font-weight:400}
+main{padding:6px 26px 40px;max-width:1240px;margin:auto;container-type:inline-size}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}td{overflow-wrap:anywhere}th{white-space:nowrap}td.acts{overflow-wrap:normal}button{white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}td.num{font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.online{background:var(--ok)}.stopped{background:var(--mut)}.errored{background:var(--bad)}.launching{background:var(--warn)}
+button{background:#21262d;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
+button:hover{border-color:var(--ac)}button.pri{background:var(--ac);color:#071018;border-color:var(--ac);font-weight:600}
+button.del:hover{border-color:var(--bad);color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.tw{border-radius:10px}td.scr{max-width:260px;overflow:hidden;text-overflow:ellipsis}a{color:var(--ac)}
+section{scroll-margin-top:76px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+section h2{font-size:14px;margin:0 0 12px}
+header h1,section h2,.pcard h3,dialog .dh>b{text-transform:uppercase;letter-spacing:.06em}header h1{font-size:15px}section h2{font-size:13px}.pcard h3{font-size:12.5px}
+section h2 :is(button,input,select,a,small,.mut,.ev,.cnt),.pcard h3 :is(button,small,.mut,.ev){text-transform:none;letter-spacing:normal}
+.form{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px}
+.aform{display:grid;grid-template-columns:1.2fr 1.5fr auto auto;gap:8px}@media(max-width:800px){.aform{grid-template-columns:1fr}}
+.ulink{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px 3px 7px;margin:1px 0;border-radius:7px;background:#2f81f714;border:1px solid #2f81f733;color:#79b8ff;text-decoration:none;font-size:13px;font-weight:500;transition:background .12s,border-color .12s,color .12s}.ulink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ulink .ic{width:14px;height:14px;flex:none;opacity:.85}.ulink::after{content:"↗";font-size:11px;opacity:0;margin-left:-2px;transition:opacity .12s}.ulink:hover{background:#2f81f72b;border-color:#2f81f7;color:#cfe3ff}.ulink:hover::after{opacity:.8}
+.fbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px}.fbox h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:flex;align-items:center;gap:7px}.fbox h4 .ic{width:14px;height:14px;color:#79b8ff}.fbox details{margin-bottom:0!important}
+.pathc{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:2px 8px;border-radius:6px;background:#161b22;border:1px solid var(--line);font:12px ui-monospace,Consolas,monospace;color:#c9d1d9;vertical-align:middle}.pathc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pathc .ic{width:13px;height:13px;flex:none;color:#e3b341}.pathc.idx .ic{color:#79b8ff}
+.portc{display:inline-flex;align-items:center;gap:7px;padding:2px 9px 2px 8px;border-radius:6px;background:#2f81f712;border:1px solid #2f81f730;font-size:12.5px;text-decoration:none;color:var(--tx);white-space:nowrap}.portc b{font:600 12.5px ui-monospace,Consolas,monospace;color:#79b8ff}.portc span{color:var(--mut)}.portc .ic{width:13px;height:13px;color:#79b8ff}.portc.lk:hover{background:#2f81f72b;border-color:#2f81f7}
+.tyb{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid;white-space:nowrap}.tyb .ic{width:12px;height:12px}.tyb i{font-style:normal;opacity:.7;margin-left:2px}
+.tyb.blue{color:#79b8ff;border-color:#1f4f8f;background:#2f81f712}.tyb.green{color:#56d364;border-color:#2e6b3a;background:#3fb95012}.tyb.purple{color:#d2a8ff;border-color:#5a3d8a;background:#a371f712}.tyb.orange{color:#f0b072;border-color:#7a4a1c;background:#f0883e12}.tyb.gray{color:#8b949e;border-color:var(--line);background:#8b949e10}
+.stp{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap;border:1px solid;flex:none}.stp .d{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
+.stp.online,.stp.ok{color:#56d364;border-color:#2e6b3a;background:#3fb95014}.stp.stopped,.stp.gray{color:#8b949e;border-color:var(--line);background:#8b949e10}.stp.errored,.stp.bad{color:#ff7b72;border-color:#7d2a2a;background:#f8514914}.stp.warn,.stp.launching,.stp.stopping{color:#e3b341;border-color:#6b5414;background:#d2992214}
+.meter{position:relative;min-width:70px;height:20px;border-radius:5px;background:#161b22;border:1px solid var(--line);overflow:hidden;font-size:11.5px}.meter span{position:relative;z-index:1;padding:0 7px;line-height:18px;font-variant-numeric:tabular-nums}.meter i{position:absolute;left:0;top:0;bottom:0;background:#2f81f740}.meter i.md{background:#d2992250}.meter i.hi{background:#f8514960}
+.appn{display:flex;align-items:center;gap:7px;white-space:nowrap}.idb,.rsb{font:11px ui-monospace,Consolas,monospace;color:var(--mut);background:#161b22;border:1px solid var(--line);border-radius:5px;padding:0 5px}.rsb{font-size:12px;padding:1px 7px}.rsb.warn{color:#e3b341;border-color:#6b5414}
+.sc{background:#12161d;border:1px solid var(--line);border-radius:12px;padding:12px 12px 0;gap:10px;transition:border-color .15s,background-color .15s}
+.sc:hover{border-color:#363d4a;background:#141922}
+.sch{display:flex;align-items:center;gap:10px;min-width:0}
+.stile{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none;background:#1a1f28;border:1px solid #262c36;color:#a5b1c2}.stile .ic{width:16px;height:16px}
+.stt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sch h3{margin:0;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0}
+.ssub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssub.mono-s{font-size:11.5px}
+.sst{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:2px;padding:1px 8px 1px 7px;border-radius:999px;background:#ffffff08}.sst i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.sst.ok i{background:#3fb950;box-shadow:0 0 0 3px #3fb95026}.sst.bad{color:#ff7b72;background:#f8514914}.sst.bad i{background:#f85149}.sst.warn{color:#e3b341;background:#d2992214}.sst.warn i{background:#d29922}.sst.gray i{background:#6e7681}
+.sc.down{background:#101318}.sc.down h3{color:#9aa3ad}.sc.down .stile{color:#6e7681;background:transparent}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-width:0}
+.pb{display:inline-flex;align-items:center;gap:4px;font:11.5px/18px ui-monospace,Consolas,monospace;padding:0 6px;border-radius:5px;background:#1a1f28;border:1px solid #262c36;color:#c9d1d9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb.off{color:var(--mut);text-decoration:line-through;text-decoration-color:#6e768180}.pb.soft{font-family:inherit;color:var(--mut)}.pb .ic{width:11px;height:11px}
+.sdl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dl{display:flex;align-items:center;gap:6px;text-decoration:none!important;font-size:12.5px;color:#a9bed4;min-width:0;width:fit-content;max-width:100%;border-radius:4px}
+.dl>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dl .ic{width:13px;height:13px;flex:none;color:#6e7681}.dl .ar{width:11px;height:11px;opacity:0;transition:opacity .15s}
+.dl:hover{color:#79b8ff}.dl:hover>span{text-decoration:underline!important;text-underline-offset:3px}.dl:hover .ar{opacity:1}.dl.prot>.ic:first-child{color:#8fb996}
+.sfoot2{display:flex;align-items:center;gap:6px;margin:auto -12px 0;padding:6px 8px 6px 12px;min-height:42px;border-top:1px solid #ffffff0b}
+.scred{display:inline-flex;align-items:center;gap:2px;font:12px ui-monospace,Consolas,monospace;color:var(--mut);min-width:0}.scred>.ic{width:13px;height:13px;color:#d4a72c;margin-right:5px;flex:none}.scred>b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:2px}
+.sacts{display:flex;align-items:center;gap:2px;margin-left:auto}
+.ib{padding:5px!important;border-radius:6px;color:var(--mut)}.ib .ic{width:15px;height:15px}.ib:hover{color:var(--tx);background:#21262d!important;border-color:transparent!important}.ib.del:hover{color:#ff7b72}.scred .ib{padding:4px!important}.scred .ib .ic{width:13px;height:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px;background:#0f1318}.seg button{border:0!important;background:transparent;padding:4px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;color:var(--mut);border-radius:6px}.seg button .ic{width:13px;height:13px}.seg button:hover{color:var(--tx)}.seg button[aria-pressed="true"]{background:#21262d;color:var(--tx)}#lmip{font:12px ui-monospace,Consolas,monospace}.dl.none{color:var(--mut);opacity:.7}
+.sfoot2.empty{min-height:0;border:0;padding:0 0 12px}.sc .ib{opacity:.7}.sc:hover .ib,.sc .ib:focus-visible{opacity:1}
+button.sm{padding:4px 10px;font-size:12px;display:inline-flex;align-items:center;gap:5px;margin-left:4px}button.sm .ic{width:13px;height:13px}
+@media(hover:none){.sc .ib{opacity:1}}
+.sfoot .about{display:block;width:100%;margin-top:6px;background:none;border:0;padding:4px 2px;text-align:left;font-size:11px;color:var(--mut);opacity:.75;cursor:pointer}.sfoot .about:hover{opacity:1;color:var(--tx)}.sfoot .about span{white-space:nowrap}body.sb-mini .sfoot .about{display:none}
+.aboutd{max-width:420px}.abody{padding:18px 20px 16px;text-align:center}.abody img{display:block;margin:0 auto 8px}.abody h3{margin:0 0 6px;font-size:16px}.abody h3 small{color:var(--mut);font-weight:400;font-size:12px}.abody p{margin:0 0 12px;font-size:13px;color:#c9d1d9}.abody dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px}.abody dt{color:var(--mut)}.abody dd{margin:0}.abody .mut{font-size:12px;margin:0}
+/* acabado: superficies del navegador, foco, estados */
+html{color-scheme:dark;scrollbar-color:#30363d transparent}::selection{background:#2f81f75c;color:#fff}input,textarea{caret-color:var(--ac)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:8px;border:2px solid var(--bg)}::-webkit-scrollbar-thumb:hover{background:#3d444d}::-webkit-scrollbar-track{background:transparent}
+::placeholder{color:#7d8597;opacity:1}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}input:focus-visible,select:focus-visible{outline:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px #58a6ff26;outline:none}input,select{transition:border-color .15s,box-shadow .15s}
+button{transition:background-color .15s,border-color .15s,color .15s,transform .1s}button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}button:disabled:hover{border-color:var(--line)}
+button.pri:hover:not(:disabled){background:#79b8ff;border-color:#79b8ff}button:not(.pri):not(.ghost):hover:not(:disabled){background:#272d36}
+a{text-underline-offset:3px}td,.kpi b,.num{font-variant-numeric:tabular-nums}
+tbody tr{transition:background-color .12s}tbody tr:hover{background:#ffffff05}
+.vem[hidden]{display:none}.vem{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:340px;padding:30px}
+.vem>.ic{width:34px;height:34px;color:#79b8ff;opacity:.9}.vem h3{margin:0;font-size:15px}.vem p{margin:0;color:var(--mut);max-width:46ch}
+.vem .vq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}.vem .vq button{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;font-size:13px}.vem .vq .ic{width:15px;height:15px}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpi{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);margin:2px 4px 2px 0}.tag.on{color:#3fb950;border-color:#2e6b3a}.tag .ic{width:13px;height:13px}
+.warn{color:#d29922;font-size:12px}
+input,select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit;width:100%}
+pre{background:#0a0c10;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:420px;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:0}
+.err{color:#ffa198}.mut{color:var(--mut)}
+.ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+button{display:inline-flex;align-items:center;gap:6px}button .ic{width:14px;height:14px}.pick button .ic{width:16px;height:16px}
+button.ghost{background:none;border-color:transparent;padding:4px}button.ghost:hover{border-color:var(--line)}
+.dls li .ic{color:var(--ac);margin-top:1px}.dls li.f .ic{color:var(--mut)}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:4px 10px 4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);flex:0 0 auto}
+.sw:hover{border-color:#3a4252}.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .tr{position:relative;width:34px;height:20px;border-radius:999px;background:#30363d;transition:background .15s;flex:none}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#c9d1d9;transition:transform .15s}
+.sw input:checked+.tr{background:var(--ac)}.sw input:checked+.tr::after{transform:translateX(14px);background:#fff}
+.sw input:focus-visible+.tr{outline:2px solid var(--ac);outline-offset:2px}
+.sw .sl{display:flex;flex-direction:column;line-height:1.15;font-size:13px}.sw .sl small{color:var(--mut);font-size:11px}
+.sw.sm{border:0;background:none;padding:0;color:var(--mut)}.sw.sm .tr{width:28px;height:16px}.sw.sm .tr::after{width:10px;height:10px}.sw.sm input:checked+.tr::after{transform:translateX(12px)}
+.pick{display:flex;flex:1 1 200px;gap:4px}.pick input{cursor:pointer}.pick button{padding:5px 9px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:0;width:min(560px,94vw)}dialog::backdrop{background:#0009}
+.dh,.df{display:flex;align-items:center;gap:8px;padding:12px 14px}.dh{justify-content:space-between;border-bottom:1px solid var(--line)}.df{border-top:1px solid var(--line)}
+.crumbs{padding:8px 14px;font-size:13px}.crumbs a{cursor:pointer}.dls{list-style:none;margin:0;padding:4px 6px;max-height:50vh;overflow:auto}
+.dls li{padding:7px 10px;border-radius:6px;cursor:pointer;display:flex;gap:8px}.dls li:hover{background:#21262d}.dls li.f{color:var(--mut)}.dls li.sel{background:#1f3a5f;color:var(--tx)}
+.sform{display:flex;flex-wrap:wrap;gap:8px}.sform>input,.sform>select{flex:1 1 150px;width:auto}.sform>#th{flex:2 1 220px}.sform>#p,.sform>#tp{flex:0 1 120px}.sform>#i,.sform>#tin{flex:0 1 120px}
+@media(max-width:800px){.form{grid-template-columns:1fr 1fr}}
+
+[hidden]{display:none!important}
+.netbar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:90;background:#2a1d0b;border:1px solid #6b5414;color:#f0c674;padding:9px 12px;border-radius:10px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:0 8px 30px #0008;max-width:94vw}
+.flt{margin-bottom:10px}.flt input{flex:1 1 220px}
+.gsearch{position:relative;flex:0 1 280px}.gsearch input{padding-left:30px;height:32px}.gsearch .ic{position:absolute;left:9px;top:8px;color:var(--mut)}
+.mono{font:12.5px ui-monospace,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 7px;display:inline-block;max-width:100%;user-select:all}
+.otpd{display:flex;gap:8px;padding:14px}.otpd input{font:600 20px ui-monospace,Consolas,monospace;letter-spacing:.4em;text-align:center}
+body{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:#0b0d11;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px 14px;z-index:50}
+.side .brand{display:flex;gap:11px;align-items:center;padding:2px 8px 18px}
+.side .brand img{width:36px;height:36px;border-radius:10px}
+.side .brand b{display:block;font-size:15px;letter-spacing:.01em}.side .brand small{color:var(--mut);font-size:11.5px}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto;margin:0 -4px;padding:0 4px}
+.side .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#5d6577;padding:14px 10px 6px;font-weight:600}
+.side nav a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;color:#a3abba;text-decoration:none;font-size:13.5px;position:relative;transition:background .12s,color .12s}
+.side nav a:hover{background:#151922;color:var(--tx)}
+.side nav a.on{background:linear-gradient(90deg,#2f81f72b,#7c3aed14);color:#fff}
+.side nav a.on::before{content:"";position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#2f81f7,#7c3aed)}
+.side nav a .ic{width:17px;height:17px}.side nav a.on .ic{color:#79b8ff}
+.side nav a .cnt{margin-left:auto;font-size:11px;color:var(--mut);background:#1a1f28;padding:0 7px;border-radius:999px;line-height:18px}
+.side nav{scrollbar-width:thin;scrollbar-color:#30363d transparent}.side nav::-webkit-scrollbar{width:6px}.side nav::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
+.me{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;text-decoration:none;color:var(--tx)}.me:hover{background:#151922}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#2f81f7,#7c3aed) center/cover no-repeat;font-size:15px;box-shadow:0 0 0 2px #0d1117,0 0 0 3px #2f81f755}
+.me .mt{display:flex;flex-direction:column;min-width:0}.me .mt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me .mt small{color:var(--mut);font-size:11.5px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}.pcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pcard h3{margin:0;font-size:14px;display:flex;align-items:center;gap:8px}.pcard label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}.pcard .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.avbig{width:88px;height:88px;font-size:34px}.st-ok{color:#3fb950}.st-off{color:#f0883e}#otpqr svg{width:180px;height:180px;background:#fff;border-radius:8px;padding:6px}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--mut);cursor:pointer}.drop.on,.drop:hover{border-color:#2f81f7;color:var(--tx)}
+.sfoot{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.sbadge{font-size:12px;color:var(--mut);padding:9px 11px;border-radius:9px;background:#11151c;border:1px solid var(--line);line-height:1.4}
+.sbadge b{color:var(--tx);display:flex;align-items:center;gap:6px;font-size:12.5px}.sbadge b .ic{width:14px;height:14px}.sbadge.tr b .ic{color:var(--ok)}.sbadge.tmp b .ic{color:var(--warn)}
+.sfoot .out{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;color:#a3abba;text-decoration:none;font-size:13.5px}.sfoot .out:hover{background:#2a1215;color:#ffa198}
+.scrim{display:none}.menu-btn{display:none!important}
+header h1{font-size:16px;flex:none;white-space:nowrap}.hdevs{flex:1;min-width:0;overflow:hidden}
+.devs{display:flex;gap:6px;align-items:center}.dchip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--tx);background:#11151c;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dchip .ic{width:16px;height:16px}.dchip.ok .ic{color:#3fb950}.dchip.warn .ic{color:#e3b341}.dchip.bad .ic{color:#ff7b72}.dchip.na{color:var(--mut)}.dchip.stale{opacity:.6}
+.dchip.btn{cursor:pointer}.dchip.btn:hover{border-color:#2f81f7}#wx .ic{color:#e3b341}#wx.night .ic{color:#a5b4fc}#wx.wet .ic{color:#58a6ff}#lip .ic{color:#3fb950}#pip .ic{color:#79b8ff}
+@media(max-width:1250px){#pip{display:none}}@media(max-width:1100px){#lip{display:none}}@media(max-width:560px){#wx .lb{display:none}}
+#clk .ic{color:#79b8ff;transition:color .3s}#clk.sync .ic{color:#3fb950}#clk.warn .ic{color:#e3b341}
+.dchip .bolt{color:#e3b341;width:12px;height:12px;margin-left:-3px}
+.sbtog{margin-left:auto;padding:4px!important;color:var(--mut)}.sbtog .ic{transition:transform .15s}
+@media(min-width:901px){
+ body.sb-mini{grid-template-columns:68px minmax(0,1fr)}
+ body.sb-mini .side{padding:16px 8px 14px}
+ body.sb-mini .side .brand{flex-direction:column;padding:2px 0 14px;gap:8px}body.sb-mini .side .brand div{display:none}
+ body.sb-mini .sbtog{margin:0}body.sb-mini .sbtog .ic{transform:rotate(180deg)}
+ body.sb-mini .side .grp{font-size:0;padding:8px 0;margin:4px 10px;border-top:1px solid var(--line)}
+ body.sb-mini .side nav a{font-size:0;justify-content:center;padding:9px 0;gap:0}body.sb-mini .side nav a .cnt{position:absolute;top:2px;right:4px;font-size:9.5px;line-height:14px;padding:0 4px}
+ body.sb-mini .side nav a.on::before{left:-8px}
+ body.sb-mini .me{justify-content:center;padding:6px 0}body.sb-mini .me .mt,body.sb-mini .sbadge{display:none}
+ body.sb-mini .sfoot .out{font-size:0;justify-content:center;gap:0}
+ body.sb-hide{grid-template-columns:minmax(0,1fr)}body.sb-hide .side{display:none}
+ .menu-btn.dk{display:inline-flex!important}}
+@media(max-width:900px){.sbtog{display:none!important}.gsearch{flex:0 0 36px;min-width:0;transition:flex-basis .2s}.gsearch input{padding-right:0;width:100%;min-width:0}header{gap:8px}.gsearch input::placeholder{color:transparent}.gsearch:focus-within{flex-basis:min(220px,60vw)}.gsearch:focus-within input::placeholder{color:var(--mut)}}@media(max-width:380px){#clk{display:none}.devs .dchip span.lb{display:none}}
+
+@media(max-width:900px){body{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:0;width:264px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:8px 0 30px #0008}
+ .side.open{transform:none}.side.open+.scrim{display:block;position:fixed;inset:0;background:#0009;z-index:40}
+ .menu-btn{display:inline-flex!important}header{padding:12px 16px}main{padding:6px 14px 32px}}
+.ev{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.ev.ok{color:#56d364;border-color:#2e6b3a}.ev.bad{color:#ff7b72;border-color:#7d2a2a}.ev.warn{color:#e3b341;border-color:#6b5414}.ev.ac{color:#79b8ff;border-color:#1f4f8f}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.toolbar input,.toolbar select{width:auto;flex:1 1 160px}.toolbar select{flex:0 1 200px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}
+.sc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.sc h3{margin:0;font-size:14px;display:flex;align-items:center;gap:4px}.sc h3 small{margin-left:auto;font-weight:400;color:var(--mut);font-size:11.5px}
+.sc .meta{color:var(--mut);font-size:12px;overflow-wrap:anywhere}.sc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.sc .acts button{padding:5px 9px;font-size:12px}.sc.down{opacity:.78}.sc h4{margin:0}
+.sgrp{margin:16px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
+#vtabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#vtabs .vt{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:13px}
+#vtabs .vt.on{border-color:#2f81f7;background:#2f81f71f;color:#fff}#vtabs .vt i{font-style:normal;padding:0 5px;border-radius:5px;color:var(--mut)}#vtabs .vt i:hover{background:#ffffff14;color:#fff}
+#vframes{position:relative;height:calc(100vh - 190px);min-height:380px;margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b0e14}
+#vframes iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}#vframes .empty{padding:30px;color:var(--mut)}
+#visor:fullscreen{padding:10px;background:var(--bg)}#visor:fullscreen #vframes{height:calc(100vh - 70px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.kpi small{color:var(--mut);font-size:11.5px;display:block}.kpi b{font-size:15px;display:flex;align-items:center;gap:7px;margin-top:3px}
+.cur{font-size:11px;color:#56d364;border:1px solid #2e6b3a;border-radius:999px;padding:0 7px;margin-left:6px}
+@container (max-width:760px){
+ table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
+ table{border:0;background:none;border-radius:0}
+ tr{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 2px}
+ section tr{background:#12151b}
+ td{border:0!important;padding:5px 12px;display:flex;gap:12px;align-items:baseline}
+ td::before{content:attr(data-label);color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em;min-width:92px;flex:none}
+ td[data-label=""]::before{display:none}td.acts{padding-top:8px}td.scr{max-width:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M14 9 9 4 4 9"/><path d="M20 20h-7a4 4 0 0 1-4-4V4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 10v6M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
+<symbol id="i-logs" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62A10 10 0 1 0 21.31 8.35M16.24 7.76A6 6 0 1 0 8.23 16.67M12 18h.01M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-shieldoff" viewBox="0 0 24 24"><path d="M19.7 14a6.9 6.9 0 0 0 .3-2V5l-8-3-3.2 1.2M4.7 4.7 4 5v7c0 6 8 10 8 10a20.3 20.3 0 0 0 5.6-4.4M1 1l22 22"/></symbol>
+<symbol id="i-url" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 15.9a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></symbol><symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="w-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol><symbol id="w-pcloud" viewBox="0 0 24 24"><path d="M8 4v1.5M3.5 8.5H5M4.9 5.4l1 1M12 7.2A4 4 0 0 0 5 9.5"/><path d="M17 19H8a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 19.5 13 3 3 0 0 1 17 19z"/></symbol><symbol id="w-cloud" viewBox="0 0 24 24"><path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.5 12a3.5 3.5 0 0 1-3 7z"/></symbol><symbol id="w-fog" viewBox="0 0 24 24"><path d="M17 13H8a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 19.5 7 3 3 0 0 1 17 13zM4 17h16M7 21h10"/></symbol><symbol id="w-rain" viewBox="0 0 24 24"><path d="M17 15H8a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 19.5 9 3 3 0 0 1 17 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol><symbol id="w-snow" viewBox="0 0 24 24"><path d="M17 15H8a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 19.5 9 3 3 0 0 1 17 15z"/><circle cx="8" cy="19" r=".8" fill="currentColor"/><circle cx="12" cy="21" r=".8" fill="currentColor"/><circle cx="16" cy="19" r=".8" fill="currentColor"/></symbol><symbol id="w-storm" viewBox="0 0 24 24"><path d="M17 15H8a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 19.5 9 3 3 0 0 1 17 15z"/><path d="m13 15-2.5 4H14l-2 3.5"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.5 12a3.5 3.5 0 0 1-3 7z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol><symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-10.5 6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol><symbol id="i-term" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M12 15h6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+</defs></svg>
+<aside class="side" id="side"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzJmODFmNyIgZD0iTTcgNDBDNyAzNiA5IDMyIDEyIDMwIDEzIDI3IDEzLjUgMjQuNSAxMyAyMS41IDE1LjUgMjMuNSAxNyAyNiAxNyAyOC41IDIwIDE5LjUgMjUgMTIuNSAzMS41IDExLjUgMzcgMTAuOCA0MSAxNCA0NCAxOCA0NyAyMS41IDUxIDIyLjUgNTQuNSAyNC41IDU3LjUgMjYuNSA1OC41IDMwIDU3LjUgMzMuNUw1OSA0Mi41IDU3IDQyLjUgNTYuMyAzNy41IDU1LjggNTNINTEuNkw1MC40IDQxLjhDNDYgNDMgNDEuNSA0MyAzNy4zIDQyTDM2LjQgNTMuNUgzMS44TDMwLjIgNDYuNiAyNy4yIDQ5LjYgMjQuNCA0Ny40IDIxLjQgNTAuNCAxOC44IDQ2LjggMTUuNiA0OSAxMy40IDQ1LjRDMTAuNiA0NS4yIDguNCA0My42IDcgNDEuNVoiLz48Y2lyY2xlIGN4PSIxMy4yIiBjeT0iMzUuMiIgcj0iMS41IiBmaWxsPSIjMGQxMTE3Ii8+PC9zdmc+" alt=""><div><b>Bison</b><small>Panel del servidor</small></div><button class="ghost sbtog" onclick="sbMode(SBM==='mini'?'full':'mini')" title="Minimizar / expandir menú" aria-label="Minimizar menú"><svg class="ic"><use href="#i-chev"/></svg></button></div>
+<nav aria-label="Secciones"><div class="grp">General</div><a href="#servicios" data-s="servicios"><svg class="ic"><use href="#i-grid"/></svg>Servicios<span class="cnt" id="cnt-servicios" hidden></span></a><a href="#visor" data-s="visor"><svg class="ic"><use href="#i-window"/></svg>Visor<span class="cnt" id="cnt-visor" hidden></span></a><div class="grp">Aplicaciones</div><a href="#apps" data-s="apps"><svg class="ic"><use href="#i-apps"/></svg>Apps<span class="cnt" id="cnt-apps" hidden></span></a><a href="#puertos" data-s="puertos"><svg class="ic"><use href="#i-radar"/></svg>Puertos<span class="cnt" id="cnt-puertos" hidden></span></a><div class="grp">Publicación</div><a href="#dominios" data-s="dominios"><svg class="ic"><use href="#i-globe"/></svg>Dominios y túneles<span class="cnt" id="cnt-dominios" hidden></span></a><a href="#access" data-s="access"><svg class="ic"><use href="#i-shield"/></svg>Cloudflare Access<span class="cnt" id="cnt-access" hidden></span></a><div class="grp">Seguridad</div><a href="#perfil" data-s="perfil"><svg class="ic"><use href="#i-user"/></svg>Perfil y cuenta</a><a href="#seguridad" data-s="seguridad"><svg class="ic"><use href="#i-device"/></svg>Sesión y dispositivos<span class="cnt" id="cnt-seguridad" hidden></span></a><a href="#tokens" data-s="tokens"><svg class="ic"><use href="#i-key"/></svg>Tokens<span class="cnt" id="cnt-tokens" hidden></span></a><a href="#registro" data-s="registro"><svg class="ic"><use href="#i-history"/></svg>Registro de accesos<span class="cnt" id="cnt-registro" hidden></span></a></nav>
+<div class="sfoot"><a class="me" href="#perfil" onclick="event.preventDefault();sideOpen(false);goSec('perfil')" title="Perfil"><span class="av" id="meav">?</span><span class="mt"><b id="mename">…</b><small id="meuser"></small></span></a><div class="sbadge" id="sbadge">…</div><a class="out" href="auth/logout" onclick="return confirm(SEC&&SEC.session.trusted?'¿Salir? Este dispositivo dejará de ser de confianza y pedirá contraseña y OTP la próxima vez.':'¿Cerrar sesión?')"><svg class="ic"><use href="#i-logout"/></svg>Salir</a><button type="button" class="about" onclick="aboutdlg.showModal()" title="Acerca de Bison Panel">Bison Panel v__VERSION__ · <span>por JonatanHN</span></button></div></aside>
+<div class="scrim" onclick="sideOpen(false)"></div>
+<div class="content">
+<header><button class="ghost menu-btn dk" onclick="sbToggle()" aria-label="Mostrar u ocultar menú" title="Mostrar / ocultar menú (Ctrl+B)"><svg class="ic"><use href="#i-sidebar"/></svg></button><h1 id="htitle">Apps</h1><div class="devs hdevs"><span class="devs" id="nets"></span><span class="dchip" id="clk"><svg class="ic"><use href="#i-clock"/></svg><span class="lb" id="clkt">--:--</span></span><span class="devs" id="devs"></span></div><label class="gsearch"><svg class="ic"><use href="#i-search"/></svg><input id="gq" type="search" placeholder="Buscar en todo… (Ctrl+K)" oninput="gsearch()" aria-label="Buscar en apps, puertos, dominios y Access"></label></header>
+<main>
+<section id="servicios"><h2 style="display:flex;align-items:center;gap:8px">Todo lo que corre en Bison<span style="flex:1"></span><button onclick="loadSvc(true)"><svg class="ic"><use href="#i-restart"/></svg>Actualizar</button></h2>
+<div class="cards" id="skpi"></div>
+<div class="toolbar"><input id="sq" placeholder="Buscar servicio, puerto o dominio…" oninput="renderSvc()"><select id="ss" onchange="renderSvc()"><option value="">Todos</option><option value="run">Activos</option><option value="down">Detenidos</option><option value="pub">Con dominio</option><option value="view">Con visor</option></select><div class="seg" role="group" aria-label="Tipo de enlaces"><button type="button" data-lm="tun" onclick="setLM('tun')" title="Dominios publicados por el túnel de Cloudflare"><svg class="ic"><use href="#i-globe"/></svg>Túnel</button><button type="button" data-lm="lan" onclick="setLM('lan')" title="Direcciones de la red local (misma Wi-Fi que el servidor)"><svg class="ic"><use href="#i-wifi"/></svg>Local</button></div><span class="mut" id="lmip"></span></div>
+<div id="sbody"><p class="mut">Cargando…</p></div>
+<p class="mut" style="margin:12px 0 0">El visor abre la app dentro del panel (misma sesión y OTP). Las que no admiten ruta propia se abren en otra pestaña con su dominio.</p></section>
+<section id="visor"><h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>Visor</span><div id="vtabs"></div><span style="flex:1"></span>
+<select id="vadd" onchange="if(this.value)openView(this.value);this.value=''" style="flex:0 1 170px"><option value="">+ Abrir…</option></select>
+<button onclick="vReload()" title="Recargar"><svg class="ic"><use href="#i-restart"/></svg></button><button onclick="vPop()" title="Abrir en pestaña nueva"><svg class="ic"><use href="#i-open"/></svg></button><button onclick="vFull()" title="Pantalla completa"><svg class="ic"><use href="#i-full"/></svg></button></h2>
+<div id="vframes"><div class="vem" id="vempty"><svg class="ic"><use href="#i-window"/></svg><h3>Ninguna app abierta</h3><p>Abre una herramienta aquí mismo, sin salir del panel. También puedes usar «Ver aquí» o «Entrar» en <a href="#servicios">Servicios</a>.</p><div class="vq" id="vquick"></div></div></div></section>
+<section id="apps"><h2 style="display:flex;align-items:center;gap:8px">Apps en PM2<span style="flex:1"></span><button class="del" onclick="flushAll()"><svg class="ic"><use href="#i-trash"/></svg>Vaciar logs de todas</button></h2><div class="fbox" id="nuevabox"><h4><svg class="ic"><use href="#i-plus"/></svg>Registrar una app en PM2</h4><div class="form sform">
+<input id="n" aria-label="Nombre de la app" placeholder="nombre (mi-api)">
+<div class="pick" id="cw"><input id="c" aria-label="Carpeta de la app" readonly placeholder="carpeta de la app (~/apps/mi-app)" onclick="pick('dir','c','s','apps')"><button type="button" onclick="pick('dir','c','s','apps')" title="Elegir carpeta" aria-label="Elegir carpeta"><svg class="ic"><use href="#i-folder"/></svg></button></div>
+<div class="pick" id="sw"><input id="s" aria-label="Archivo de arranque" readonly placeholder="archivo de arranque (server.js / app.py)" onclick="pick('file','c','s','apps')"><button type="button" onclick="pick('file','c','s','apps')" title="Elegir archivo" aria-label="Elegir archivo"><svg class="ic"><use href="#i-file"/></svg></button></div>
+<select id="i" aria-label="Intérprete"><option value="node">Node</option><option value="python">Python</option><option value="bash">Bash</option></select>
+<input id="p" aria-label="Puerto" placeholder="puerto (3002)"><button class="pri" onclick="nueva()">Crear</button>
+</div><p class="mut" style="margin:10px 0 0">El nombre y el intérprete se detectan al elegir el archivo (.js → Node, .py → Python, .sh → Bash). La app recibe <b>PORT</b> en su entorno. Puertos 3000–3010 libres. Para gunicorn/uvicorn usa un .sh que lo lance.</p></div>
+<div class="toolbar flt"><input id="f-rows-q" placeholder="Buscar app, script o puerto…" oninput="filt('rows')" type="search"><select id="f-rows-s" onchange="filt('rows')"><option value="">Todos los estados</option><option value="st=online">En línea</option><option value="st=stopped">Detenidas</option><option value="st=errored">Con error</option></select><span class="mut" id="f-rows-c"></span></div><div class="tw"><table><thead><tr><th>App</th><th>Estado</th><th>CPU</th><th>RAM</th><th>Script</th><th>Puerto</th><th>Reinicios</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="puertos"><h2 style="display:flex;align-items:center;gap:8px">Puertos en escucha <span class="mut" id="pst" style="font-weight:400"></span><span style="flex:1"></span><button onclick="loadP(true)" id="pbtn"><svg class="ic"><use href="#i-radar"/></svg>Escanear</button></h2>
+<div class="toolbar flt"><input id="f-prows-q" placeholder="Buscar puerto, servicio, título o dominio…" oninput="filt('prows')" type="search"><select id="f-prows-s" onchange="filt('prows')"><option value="">Todos</option><option value="pub=1">Publicados</option><option value="pub=0">Sin publicar</option><option value="http=1">HTTP</option><option value="known=0">Desconocidos</option></select><span class="mut" id="f-prows-c"></span></div><div class="tw"><table><thead><tr><th>Puerto</th><th>Qué es</th><th>Respuesta</th><th>Publicado</th><th></th></tr></thead><tbody id="prows"><tr><td colspan=5 class="mut">Escaneando…</td></tr></tbody></table></div>
+<p class="mut" style="margin:10px 0 0">Detecta todo lo que escucha en 127.0.0.1 (1024–65535): apps de PM2, servicios, nginx y lo que hayas lanzado a mano.</p></section>
+<section id="dominios"><h2>Dominios y túneles <span class="mut" id="tst" style="font-weight:400"></span></h2><div class="fbox"><h4 id="sft"><svg class="ic"><use href="#i-globe"/></svg>Nuevo dominio</h4>
+<div class="form sform">
+<input id="th" aria-label="Dominio" placeholder="subdominio.tudominio.com">
+<select id="ty" aria-label="Tipo de sitio" onchange="tyUI()"><option value="static">Estático (HTML)</option><option value="php">PHP</option><option value="app">App Node/Python</option><option value="proxy">Puerto existente</option></select>
+<div class="pick" id="trw"><input id="tr" aria-label="Carpeta del sitio" readonly placeholder="carpeta (~/srv/sites/dominio)" onclick="pick('dir')"><button type="button" onclick="pick('dir')" title="Elegir carpeta" aria-label="Elegir carpeta"><svg class="ic"><use href="#i-folder"/></svg></button></div>
+<div class="pick" id="tiw"><input id="ti" aria-label="Archivo inicial" readonly placeholder="archivo (index.html)" onclick="pick('file')"><button type="button" onclick="pick('file')" title="Elegir archivo" aria-label="Elegir archivo"><svg class="ic"><use href="#i-file"/></svg></button></div>
+<input id="tp" aria-label="Puerto de destino" placeholder="puerto" list="ports"><datalist id="ports"></datalist>
+<select id="tin"><option value="node">Node</option><option value="python">Python</option><option value="bash">Bash</option></select>
+<label class="sw" id="spal" title="Single Page App: cualquier ruta inexistente devuelve el archivo inicial (React, Vue, Angular…)"><input type="checkbox" id="tspa"><span class="tr"></span><span class="sl"><b>Modo SPA</b><small>rutas → archivo inicial</small></span></label>
+<button class="pri" onclick="guardar()">Guardar</button><button onclick="limpiar()">Limpiar</button></div>
+<p class="mut" style="margin:10px 0 0" id="thelp"></p>
+<p class="mut" style="margin:6px 0 0">Crea el CNAME en Cloudflare y la ruta en tu túnel (<code>bison-tunnel</code>). <b>Archivos</b> abre File Browser en la carpeta del dominio. Protege lo sensible con Cloudflare Access (sección Cloudflare Access).</p></div>
+
+<div class="toolbar flt"><input id="f-trows-q" placeholder="Buscar dominio, carpeta o puerto…" oninput="filt('trows')" type="search"><select id="f-trows-s" onchange="filt('trows')"><option value="">Todos los tipos</option><option value="ty=static">Estático</option><option value="ty=php">PHP</option><option value="ty=app">App</option><option value="ty=proxy">Puerto</option></select><span class="mut" id="f-trows-c"></span></div><div class="tw"><table><thead><tr><th>Dominio público</th><th>Tipo</th><th>Carpeta · archivo</th><th>Destino</th><th></th></tr></thead><tbody id="trows"></tbody></table></div></section>
+<section id="access"><h2>Cloudflare Access <span class="mut" id="ast" style="font-weight:400"></span></h2>
+<p class="mut" style="margin:0 0 10px">Antes de abrir un dominio protegido, Cloudflare pide tu correo y te manda un PIN. Solo entran los correos autorizados; el tráfico ni siquiera llega al celular.</p>
+<div class="fbox"><h4><svg class="ic"><use href="#i-key"/></svg>Configuración</h4><div class="aform"><input id="atk" type="password" autocomplete="off" placeholder="API token de Cloudflare"><input id="aem" placeholder="correos autorizados (separados por coma)">
+<button class="pri" onclick="accCfg()"><svg class="ic"><use href="#i-check"/></svg>Guardar</button><button id="afg" onclick="accForget()" hidden>Olvidar token</button></div>
+<details class="mut" style="margin:8px 0 12px"><summary>Cómo crear el token</summary><ol style="margin:6px 0 0;padding-left:18px">
+<li>Cloudflare → Zero Trust: si es la primera vez, elige un nombre de equipo y el plan Free.</li>
+<li>Mi perfil → API Tokens → Create Token → Custom token.</li>
+<li>Permisos: <b>Account · Access: Apps and Policies · Edit</b>. Recurso: tu cuenta.</li>
+<li>Pégalo arriba con tu correo. Se guarda solo en el celular (permiso 600).</li></ol></details></div>
+<div class="toolbar flt"><input id="f-arows-q" placeholder="Buscar dominio…" oninput="filt('arows')" type="search"><select id="f-arows-s" onchange="filt('arows')"><option value="">Todos</option><option value="prot=1">Protegidos</option><option value="prot=0">Abiertos</option></select><span class="mut" id="f-arows-c"></span></div><div class="tw"><table><thead><tr><th>Dominio en el túnel</th><th>Protección</th><th></th></tr></thead><tbody id="arows"><tr><td colspan=3 class="mut">Cargando…</td></tr></tbody></table></div></section>
+<section id="perfil"><h2>Perfil y cuenta</h2><div class="pgrid">
+<div class="pcard"><h3><svg class="ic"><use href="#i-user"/></svg>Perfil</h3>
+ <div class="row" style="gap:14px"><span class="av avbig" id="pav">?</span><div style="display:flex;flex-direction:column;gap:6px">
+ <button onclick="$('pfile').click()"><svg class="ic"><use href="#i-cam"/></svg>Cambiar foto</button><button class="ghost" onclick="setAvatar('')">Quitar foto</button>
+ <input type="file" id="pfile" accept="image/png,image/jpeg,image/webp,image/gif" hidden onchange="pickAvatar(this.files[0]);this.value=''"></div></div>
+ <label>Nombre visible<input id="pname" maxlength="60" placeholder="Tu nombre"></label>
+ <div class="row"><button class="pri" onclick="saveProfile()"><svg class="ic"><use href="#i-check"/></svg>Guardar</button><span class="mut" id="pmsg"></span></div></div>
+<div class="pcard"><h3><svg class="ic"><use href="#i-key"/></svg>Usuario y contraseña</h3>
+ <label>Usuario<input id="auser" autocomplete="username" maxlength="32"></label>
+ <label>Contraseña actual<input id="acur" type="password" autocomplete="current-password"></label>
+ <label>Nueva contraseña <span id="astr" class="mut"></span><input id="anew" type="password" autocomplete="new-password" placeholder="Déjala vacía para cambiar solo el usuario" oninput="pwStr()"></label>
+ <label>Repite la nueva<input id="anew2" type="password" autocomplete="new-password"></label>
+ <label id="acodel">Código OTP<input id="acode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"></label>
+ <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="aout" checked style="width:auto">Cerrar las demás sesiones y dispositivos</label>
+ <div class="row"><button class="pri" onclick="changePass()"><svg class="ic"><use href="#i-check"/></svg>Cambiar</button><span class="mut" id="amsg"></span></div>
+ <p class="mut" id="ainfo" style="margin:0;font-size:12px"></p></div>
+<div class="pcard"><h3><svg class="ic"><use href="#i-shield"/></svg>Verificación en dos pasos (OTP)</h3>
+ <div id="otpst" class="mut">…</div>
+ <div id="otpform" class="row" style="flex-direction:column;align-items:stretch;gap:8px">
+  <label>Contraseña actual<input id="ocur" type="password" autocomplete="current-password"></label>
+  <label id="ocodel">Código OTP actual<input id="ocode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"></label>
+  <div class="row"><button class="pri" id="obtnSetup" onclick="otpAct('setup')"><svg class="ic"><use href="#i-restart"/></svg><span id="osetupl">Activar</span></button><button class="del" id="obtnOff" onclick="otpAct('disable')"><svg class="ic"><use href="#i-shieldoff"/></svg>Desactivar</button></div></div>
+ <div id="otpnew" hidden><p class="mut" style="margin:0 0 8px">Escanéalo con tu app (Google Authenticator, Aegis, 2FAS…) y guarda la clave de recuperación:</p><div id="otpqr"></div><p class="mono" id="otpsec" style="margin:8px 0;word-break:break-all"></p>
+  <div class="row"><input id="onewc" inputmode="numeric" maxlength="6" placeholder="Código nuevo" style="flex:0 1 140px"><button class="pri" onclick="otpConfirm()">Confirmar</button><button class="ghost" onclick="$('otpnew').hidden=true">Cancelar</button></div></div>
+ <span class="err" id="omsg"></span></div>
+<div class="pcard" style="grid-column:1/-1"><h3><svg class="ic"><use href="#i-lock"/></svg>Credenciales de las apps<span style="flex:1"></span><button class="ghost del" onclick="credClear()">Borrar todas</button></h3>
+ <div class="drop" id="cdrop" onclick="$('cfile').click()"><svg class="ic"><use href="#i-upload"/></svg> Arrastra aquí tu archivo de credenciales (<code>.txt</code>, <code>.env</code>…) o haz clic para elegirlo
+  <input type="file" id="cfile" accept=".txt,.env,.conf,.ini,text/plain" hidden onchange="credFile(this.files[0]);this.value=''"></div>
+ <p class="mut" id="cmsg" style="margin:0;font-size:12.5px">Se leen líneas <code>APP=usuario:contraseña</code> o <code>APP=contraseña</code> y se guardan en el celular (permisos 600). El visor entra solo en Filebrowser, code-server, Adminer y ttyd.</p>
+ <div class="tw"><table><thead><tr><th>App</th><th>Usuario</th><th>Contraseña</th><th>Uso</th><th></th></tr></thead><tbody id="crows"><tr><td colspan=5 class="mut">Cargando…</td></tr></tbody></table></div>
+ <div class="row"><select id="csvc" style="flex:0 1 170px"></select><input id="cuser" placeholder="Usuario" style="flex:1 1 140px"><input id="cpass" type="password" placeholder="Contraseña (vacía = conservar)" style="flex:1 1 180px"><button onclick="credSet()"><svg class="ic"><use href="#i-plus"/></svg>Guardar</button></div></div>
+</div></section>
+<section id="seguridad"><h2 style="display:flex;align-items:center;gap:8px">Sesión y dispositivos de confianza <span class="mut" id="dcount" style="font-weight:400"></span><span style="flex:1"></span><button id="btrust" onclick="devAct('trust_this')" hidden><svg class="ic"><use href="#i-device"/></svg>Confiar en este dispositivo</button><button class="del" onclick="if(confirm('¿Revocar todos los demás dispositivos y cerrar las otras sesiones?'))devAct('revoke_others')"><svg class="ic"><use href="#i-x"/></svg>Revocar los demás</button></h2>
+<div class="cards" id="kpis"></div>
+<div class="tw"><table><thead><tr><th>Dispositivo</th><th>Navegador</th><th>Último uso</th><th>Última IP</th><th>Añadido</th><th></th></tr></thead><tbody id="drows"><tr><td colspan=6 class="mut">Cargando…</td></tr></tbody></table></div>
+<p class="mut" style="margin:10px 0 0">Un dispositivo de confianza entra sin contraseña ni OTP durante 90 días desde su último uso; su llave rota en cada inicio y si alguien reutiliza una copia vieja se revoca solo. Sin confianza, la sesión rota su token cada hora y caduca tras 15 min sin actividad (máx. 12 h). Al pulsar <b>Salir</b> en un dispositivo de confianza, deja de serlo.</p></section>
+<section id="tokens"><h2>Tokens y claves guardados</h2>
+<div class="tw"><table><thead><tr><th>Token</th><th>Dónde está</th><th>Valor</th><th></th></tr></thead><tbody id="krows"><tr><td colspan=4 class="mut">Cargando…</td></tr></tbody></table></div>
+<p class="mut" style="margin:10px 0 0">Para ver un valor completo se pide un código OTP nuevo (también en dispositivos de confianza). Se oculta solo a los 30 s y queda en el registro (y avisa por Telegram si lo configuraste).</p></section>
+<section id="registro"><h2 style="display:flex;align-items:center;gap:8px">Registro de accesos <span class="mut" id="lcount" style="font-weight:400"></span></h2>
+<div class="toolbar"><select id="lf" onchange="renderLog()"><option value="">Todos los eventos</option><option value="auth">Inicios y salidas</option><option value="bad">Fallos y alertas</option><option value="dev">Dispositivos</option><option value="action">Acciones en el panel</option><option value="tok">Tokens y borrados</option></select>
+<input id="lq" placeholder="Buscar IP, navegador o detalle…" oninput="renderLog()"><button onclick="loadLog()"><svg class="ic"><use href="#i-restart"/></svg>Actualizar</button><select id="lclr" style="flex:0 1 170px"><option value="0">Borrar todo</option><option value="7">Más de 7 días</option><option value="30">Más de 30 días</option><option value="90">Más de 90 días</option></select><button class="del" onclick="clearLog()"><svg class="ic"><use href="#i-trash"/></svg>Borrar</button></div>
+<div class="tw"><table><thead><tr><th>Fecha</th><th>Evento</th><th>IP</th><th>Navegador</th><th>Detalle</th></tr></thead><tbody id="lrows"><tr><td colspan=5 class="mut">Cargando…</td></tr></tbody></table></div>
+<p class="mut" style="margin:10px 0 0">Se guarda en el celular (<code>~/.config/bison/panel-access.jsonl</code>, rota a 2 MB). Nunca registra contraseñas, códigos ni tokens.</p></section>
+<section id="logbox" hidden><h2 style="display:flex;align-items:center;gap:8px"><span id="logt">Logs</span><span style="flex:1"></span><button class="del" onclick="flushApp()"><svg class="ic"><use href="#i-trash"/></svg>Vaciar logs</button><button class="ghost" onclick="closeLogs()" aria-label="Cerrar logs"><svg class="ic"><use href="#i-x"/></svg></button></h2><pre id="log"></pre></section>
+<dialog id="aboutdlg" class="aboutd"><div class="dh"><b>Acerca de</b><button type="button" class="ghost" aria-label="Cerrar" onclick="aboutdlg.close()"><svg class="ic"><use href="#i-x"/></svg></button></div>
+<div class="abody"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzJmODFmNyIgZD0iTTcgNDBDNyAzNiA5IDMyIDEyIDMwIDEzIDI3IDEzLjUgMjQuNSAxMyAyMS41IDE1LjUgMjMuNSAxNyAyNiAxNyAyOC41IDIwIDE5LjUgMjUgMTIuNSAzMS41IDExLjUgMzcgMTAuOCA0MSAxNCA0NCAxOCA0NyAyMS41IDUxIDIyLjUgNTQuNSAyNC41IDU3LjUgMjYuNSA1OC41IDMwIDU3LjUgMzMuNUw1OSA0Mi41IDU3IDQyLjUgNTYuMyAzNy41IDU1LjggNTNINTEuNkw1MC40IDQxLjhDNDYgNDMgNDEuNSA0MyAzNy4zIDQyTDM2LjQgNTMuNUgzMS44TDMwLjIgNDYuNiAyNy4yIDQ5LjYgMjQuNCA0Ny40IDIxLjQgNTAuNCAxOC44IDQ2LjggMTUuNiA0OSAxMy40IDQ1LjRDMTAuNiA0NS4yIDguNCA0My42IDcgNDEuNVoiLz48Y2lyY2xlIGN4PSIxMy4yIiBjeT0iMzUuMiIgcj0iMS41IiBmaWxsPSIjMGQxMTE3Ii8+PC9zdmc+" alt="" width="56" height="56"><h3>Bison Panel <small>v__VERSION__</small></h3><p>Panel web para administrar un servidor casero en Android con Termux: apps PM2, servicios runit, nginx, Cloudflare Tunnel y Access.</p>
+<dl><dt>Autor</dt><dd><a href="https://github.com/JonatanHN" target="_blank" rel="noopener">JonatanHN</a></dd><dt>Código</dt><dd><a href="https://github.com/JonatanHN/S3RV3R_BISON" target="_blank" rel="noopener">github.com/JonatanHN/S3RV3R_BISON</a></dd><dt>Licencia</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a></dd></dl>
+<p class="mut">© 2026 JonatanHN. Hecho con cariño desde un teléfono.</p></div></dialog>
+<dialog id="otpdlg"><div class="dh"><b id="otpt">Confirmar con OTP</b><button type="button" class="ghost" aria-label="Cerrar" onclick="otpdlg.close()"><svg class="ic"><use href="#i-x"/></svg></button></div><form class="otpd" id="otpf"><input id="otpc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required><button class="pri" type="submit">Ver</button></form><div class="err" id="otpe" style="padding:0 14px 12px"></div></dialog>
+<dialog id="dlg"><div class="dh"><b id="dt">Elegir carpeta</b><button type="button" class="ghost" aria-label="Cerrar" onclick="dlg.close()"><svg class="ic"><use href="#i-x"/></svg></button></div>
+<div class="crumbs" id="dcr"></div><ul id="dls" class="dls"></ul>
+<div class="df"><label class="sw sm"><input type="checkbox" id="dhid" onchange="nav(cur)"><span class="tr"></span><span class="sl">Ocultos</span></label>
+<button type="button" onclick="mk()"><svg class="ic"><use href="#i-plus"/></svg>Carpeta</button><span style="flex:1"></span><button type="button" onclick="dlg.close()">Cancelar</button><button type="button" class="pri" id="dok" onclick="okDir()">Usar esta carpeta</button></div></dialog>
+</main>
+</div>
+<script>
+const HOME="__HOME__",SELF="__SELF__";
+const fmtMem=b=>b>1048576?(b/1048576).toFixed(1)+" MB":(b/1024|0)+" KB";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let logId=null;
+async function load(){
+  const r=await fetch("api/list");const l=await r.json();
+  document.getElementById("rows").innerHTML=l.map(p=>`<tr data-st="${p.status}">
+  <td><div class="appn"><b>${esc(p.name)}</b><span class="idb">#${p.id}</span></div></td>
+  <td>${stp(p.status)}</td>
+  <td>${meter(p.cpu,100,p.cpu+"%")}</td><td>${meter(p.mem,512*1048576,fmtMem(p.mem))}</td>
+  <td class="scr">${p.script?pathc((p.script||"").replace(HOME,"~"),"file"):"—"}</td>
+  <td>${p.port?portc(p.port,"",`http://${location.hostname}:${p.port}`):'<span class="mut">—</span>'}</td>
+  <td><span class="rsb ${p.restarts>5?"warn":""}">${p.restarts}</span></td>
+  <td class="acts">${p.status==="online"?`<button onclick="act('restart',${p.id})"><svg class="ic"><use href="#i-restart"/></svg>Reiniciar</button><button onclick="act('stop',${p.id})"><svg class="ic"><use href="#i-stop"/></svg>Detener</button>`:`<button class="pri" onclick="act('start',${p.id})"><svg class="ic"><use href="#i-play"/></svg>Iniciar</button>`}
+  ${p.port?`<button onclick="pubApp('${p.port}')"><svg class="ic"><use href="#i-globe"/></svg>Túnel</button>`:""}<button onclick="logs(${p.id},'${esc(p.name)}')"><svg class="ic"><use href="#i-logs"/></svg>Logs</button><button class="del" onclick="if(confirm('¿Quitar ${esc(p.name)} de PM2? (no borra archivos)'))act('delete',${p.id})"><svg class="ic"><use href="#i-trash"/></svg>Quitar</button></td></tr>`).join("")||`<tr><td colspan=8 class="mut">Sin apps</td></tr>`;
+  LASTUPD=Date.now();clkTick();cnt("apps",l.length);
+  if(logId!==null)logs(logId);
+}
+async function act(action,id){await fetch("api/action",{method:"POST",body:JSON.stringify({action,id})});load();}
+async function logs(id,name){logId=id;const b=document.getElementById("logbox");if(!GQ&&(location.hash.slice(1)||"apps")==="apps")b.hidden=false;if(name)document.getElementById("logt").textContent="Logs · "+name;
+  const d=await(await fetch("api/logs?id="+id)).json();const el=document.getElementById("log");
+  el.innerHTML=esc(d.out||"")+(d.err?`\n<span class="err">${esc(d.err)}</span>`:"");el.scrollTop=el.scrollHeight;}
+async function nueva(){const v=k=>document.getElementById(k).value.trim().replace(/^~/,HOME);
+  if(!v("c")||!v("s"))return alert("Elige la carpeta y el archivo de arranque");
+  const r=await fetch("api/new",{method:"POST",body:JSON.stringify({name:v("n"),script:v("c")+"/"+v("s"),interpreter:v("i"),port:v("p"),cwd:v("c")})});
+  const d=await r.json();if(d.error)return alert(d.error);["n","c","s","p"].forEach(k=>document.getElementById(k).value="");load();}
+const SVCS={"2222":"Gitea SSH","3306":"MariaDB / MySQL","5432":"PostgreSQL","6379":"Redis","8022":"SSH","8086":"Bison Panel","9000":"PHP-FPM","20241":"cloudflared (métricas)"};
+const TYN={static:"Estático",php:"PHP",app:"App",proxy:"Puerto"};
+const $=id=>document.getElementById(id);
+let SITES=[];
+
+const pathc=(t,ic="folder")=>`<span class="pathc" title="${esc(t)}"><svg class="ic"><use href="#i-${ic}"/></svg><span>${esc(t)}</span></span>`;
+const portc=(port,name,href)=>{const i=`<b>:${esc(port)}</b>${name?`<span>${esc(name)}</span>`:""}`;return href?`<a class="portc lk" href="${href}" target="_blank" rel="noopener" title="Abrir en la red local"><svg class="ic"><use href="#i-link"/></svg>${i}</a>`:`<span class="portc">${i}</span>`;};
+const TYC={static:["green","i-file"],php:["purple","i-code"],app:["orange","i-apps"],proxy:["blue","i-link"]};
+const tyb=(t,extra)=>{const c=TYC[t]||["gray","i-file"];return `<span class="tyb ${c[0]}"><svg class="ic"><use href="#${c[1]}"/></svg>${esc(TYN[t]||t)}${extra?`<i>${esc(extra)}</i>`:""}</span>`;};
+const STN={online:"en línea",stopped:"detenida",errored:"con error",launching:"iniciando",stopping:"deteniendo"};
+const stp=(st,label)=>`<span class="stp ${st}"><span class="d"></span>${esc(label||STN[st]||st)}</span>`;
+const meter=(v,max,txt)=>`<div class="meter" title="${esc(txt)}"><span>${esc(txt)}</span><i style="width:${Math.min(100,Math.max(2,v/max*100)).toFixed(0)}%" class="${v/max>.8?"hi":v/max>.5?"md":""}"></i></div>`;
+const fbLink=r=>`http://${location.hostname}:8081/files/${r.split("/").map(encodeURIComponent).join("/")}/`;
+async function loadT(){
+  const [t,s]=await Promise.all([fetch("api/tunnels").then(r=>r.json()),fetch("api/sites").then(r=>r.json())]);SITES=s;
+  $("tst").textContent=`· túnel ${t.service||"?"}`+(t.conns!=null?` · ${t.conns} conexiones`:"");
+  $("trows").innerHTML=s.map((x,i)=>`<tr data-ty="${x.type}"><td><a class="ulink" href="https://${esc(x.host)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-url"/></svg><span>${esc(x.host)}</span></a></td>
+  <td>${tyb(x.type,x.interpreter)}</td>
+  <td>${x.root?pathc("~/"+x.root)+(x.index?` <span class="pathc idx"><svg class="ic"><use href="#i-file"/></svg><span>${esc(x.index)}</span></span>`:""):'<span class="mut">—</span>'}</td>
+  <td>${portc(x.port,SVCS[x.port]||"")}</td>
+  <td class="acts">${x.root?`<a href="${fbLink(x.root)}" target="_blank"><button><svg class="ic"><use href="#i-open"/></svg>Archivos</button></a>`:""}<button onclick="editar(${i})"><svg class="ic"><use href="#i-edit"/></svg>Editar</button>
+  <button class="del" onclick="if(confirm('¿Despublicar ${esc(x.host)}? (no borra archivos)'))quitar('${esc(x.host)}')"><svg class="ic"><use href="#i-trash"/></svg>Quitar</button></td></tr>`).join("")||`<tr><td colspan=5 class="mut">Nada publicado</td></tr>`;
+  $("ports").innerHTML=Object.entries(SVCS).map(([p,n])=>`<option value="${p}">${n}</option>`).join("");}
+function tyUI(){const t=$("ty").value,show=(id,v)=>$(id).style.display=v?"":"none";
+  show("tiw",t!=="proxy");show("tp",t==="app"||t==="proxy");show("tin",t==="app");show("spal",t==="static");
+  $("ti").placeholder=t==="app"?"archivo de arranque (server.js / app.py)":t==="php"?"archivo de entrada (index.php)":"archivo inicial (index.html)";
+  $("tr").placeholder=t==="proxy"?"carpeta para Archivos (opcional)":t==="app"?"carpeta de la app (~/apps/mi-app)":"carpeta (vacío = ~/srv/sites/dominio)";
+  $("thelp").textContent={static:"Sirve archivos tal cual desde la carpeta. SPA: todas las rutas caen en el archivo inicial.",php:"PHP 8.5 con PHP-FPM. Las rutas que no existen se envían al archivo de entrada (front controller).",app:"Se crea/reinicia en PM2 con PORT y HOST=127.0.0.1. Tu app debe escuchar en process.env.PORT.",proxy:"Publica un servicio que ya corre en ese puerto (ownCloud, Gitea, etc.)."}[t];}
+const dlg=document.getElementById("dlg");let cur="",mode="dir",selFile="";
+const rel=v=>v.replace(/^~\/?/,"");
+let PD="tr",PF="ti";
+async function pick(m,d="tr",f="ti",def="srv/sites"){mode=m;selFile="";PD=d;PF=f;
+  let start=rel($(d).value)||def;
+  $("dt").textContent=m==="dir"?"Elegir carpeta":"Elegir archivo";$("dok").textContent=m==="dir"?"Usar esta carpeta":"Usar archivo";
+  await nav(start);dlg.showModal();}
+async function nav(p){const d=await(await fetch("api/dirs?path="+encodeURIComponent(p)+($("dhid").checked?"&hidden=1":""))).json();
+  if(d.error){if(p!==".")return nav(".");return alert(d.error);}cur=d.path;
+  const parts=cur?cur.split("/"):[];
+  $("dcr").innerHTML=`<a onclick="nav('.')">~</a>`+parts.map((x,i)=>` / <a onclick="nav('${esc(parts.slice(0,i+1).join("/"))}')">${esc(x)}</a>`).join("");
+  const up=cur?`<li onclick="nav('${esc(parts.slice(0,-1).join("/")||".")}')"><svg class="ic"><use href="#i-up"/></svg>..</li>`:"";
+  $("dls").innerHTML=up+d.dirs.map(x=>`<li ondblclick="nav('${esc((cur?cur+"/":"")+x)}')" onclick="${mode==="dir"?`nav('${esc((cur?cur+"/":"")+x)}')`:`nav('${esc((cur?cur+"/":"")+x)}')`}"><svg class="ic"><use href="#i-folder"/></svg>${esc(x)}</li>`).join("")
+   +d.files.map(x=>`<li class="f" ${mode==="file"?`onclick="selF(this,'${esc(x)}')" ondblclick="selF(this,'${esc(x)}');okDir()"`:""}><svg class="ic"><use href="#i-file"/></svg>${esc(x)}</li>`).join("")||`<li class="mut">vacía</li>`;}
+function selF(el,n){selFile=n;[...$("dls").children].forEach(c=>c.classList.remove("sel"));el.classList.add("sel");}
+function okDir(){if(mode==="dir"){$(PD).value="~/"+cur;}else{if(!selFile)return alert("Selecciona un archivo");
+  $(PD).value="~/"+cur;$(PF).value=selFile;
+  if(PF==="s"){const ext=selFile.split(".").pop().toLowerCase();$("i").value=ext==="py"?"python":ext==="sh"?"bash":"node";}}
+  if(PD==="c"&&!$("n").value)$("n").value=cur.split("/").pop()||"";
+  dlg.close();}
+async function mk(){const n=prompt("Nombre de la nueva carpeta");if(!n)return;const d=await(await fetch("api/mkdir",{method:"POST",body:JSON.stringify({parent:cur||".",name:n})})).json();
+  if(d.error)return alert(d.error);nav(d.path);}
+function editar(i){const x=SITES[i];$("th").value=x.host;$("ty").value=x.type;$("tr").value=x.root?"~/"+x.root:"";$("ti").value=x.index||"";$("tp").value=x.port||"";
+  $("tin").value=x.interpreter||"node";$("tspa").checked=!!x.spa;$("sft").textContent="Editar "+x.host;tyUI();$("th").scrollIntoView({behavior:"smooth"});}
+function limpiar(){["th","tr","ti","tp"].forEach(k=>$(k).value="");$("tspa").checked=false;$("sft").textContent="Nuevo dominio";}
+async function guardar(){const b={host:$("th").value.trim(),type:$("ty").value,root:$("tr").value.trim(),index:$("ti").value.trim(),port:$("tp").value.trim(),interpreter:$("tin").value,spa:$("tspa").checked};
+  const btn=event.target;btn.disabled=true;btn.textContent="Guardando…";
+  try{const d=await(await fetch("api/site",{method:"POST",body:JSON.stringify(b)})).json();if(d.error)alert(d.error);else limpiar();}finally{btn.disabled=false;btn.textContent="Guardar";}
+  loadT();load();}
+async function quitar(host){const d=await(await fetch("api/site/rm",{method:"POST",body:JSON.stringify({host})})).json();if(d.error)alert(d.error);loadT();load();}
+function pubApp(p){goSec("dominios");$("ty").value="proxy";tyUI();$("tp").value=p;$("th").focus();}
+let lastInput=Date.now();["pointerdown","keydown","wheel","touchstart","mousemove"].forEach(e=>addEventListener(e,()=>{lastInput=Date.now();},{passive:true}));
+const _f=window.fetch;window.fetch=async(u,o={})=>{const h=new Headers(o.headers||{});h.set("X-Idle",String(Math.floor((Date.now()-lastInput)/1000)));
+  let r;try{r=await _f(u,{...o,headers:h,redirect:"manual"});}catch(e){netbar("Sin conexión con el panel.");throw e;}
+  if(r.type==="opaqueredirect"){netbar("Cloudflare Access pide verificar tu correo otra vez.");throw new Error("access");}
+  if(r.status===401){location.href="/login";throw new Error("login");}netbar(null);return r;};
+function netbar(msg){let b=$("netbar");if(!msg){if(b)b.remove();return;}if(!b){b=document.createElement("div");b.id="netbar";b.className="netbar";b.setAttribute("role","alert");document.body.appendChild(b);}
+  b.innerHTML=`${esc(msg)} <button class="pri" onclick="location.reload()">Recargar</button>`;}
+async function loadP(force){$("pbtn").disabled=true;$("pst").textContent="· escaneando…";
+  try{const r=await(await fetch("api/ports"+(force?"?t=1":""))).json(),l=r.ports;
+  $("prows").innerHTML=l.map(x=>`<tr data-pub="${x.hosts.length?1:0}" data-http="${x.http?1:0}" data-known="${SVCS[x.port]||x.name?1:0}"><td>${portc(x.port,"")}</td>
+  <td>${SVCS[x.port]?esc(SVCS[x.port])+(x.by?` <span class="mut">${esc(x.by)}</span>`:""):x.name?esc(x.name)+` <span class="mut">${esc(x.by)}</span>`:'<span class="mut">desconocido</span>'}</td>
+  <td>${x.http?`<span class="tyb ${x.status<400?"green":"orange"}">HTTP ${x.status}</span>${x.title?` <span class="mut">${esc(x.title)}</span>`:""}`:'<span class="tyb gray">TCP</span>'}</td>
+  <td>${x.hosts.length?x.hosts.map(h=>`<a class="ulink" href="https://${esc(h)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-url"/></svg><span>${esc(h)}</span></a>`).join("<br>"):'<span class="mut">—</span>'}</td>
+  <td class="acts">${x.http&&x.by==="nginx"?`<a href="http://${location.hostname}:${x.port}" target="_blank"><button>${'<svg class="ic"><use href="#i-link"/></svg>'}Abrir</button></a>`:""}<button onclick="pubPort(${x.port})">${'<svg class="ic"><use href="#i-globe"/></svg>'}Publicar</button></td></tr>`).join("")||`<tr><td colspan=5 class="mut">Nada escuchando</td></tr>`;
+  $("pst").textContent=`· ${l.length} abiertos`+(r.scanning?" · escaneo completo en curso…":r.at?` · revisado ${new Date(r.at).toLocaleTimeString()}`:"");
+  clearTimeout(window._pt);if(r.scanning)window._pt=setTimeout(()=>loadP(false),5000);}finally{$("pbtn").disabled=false;}}
+function pubPort(p){goSec("dominios");limpiar();$("ty").value="proxy";tyUI();$("tp").value=p;setTimeout(()=>{$("th").focus();$("th").scrollIntoView({behavior:"smooth",block:"center"});},50);}
+
+async function loadA(f){const d=await(await fetch("api/access"+(f?"?f=1":""))).json();
+  $("ast").textContent=d.configured?`· token ${d.tokenHint} · ${d.emails.join(", ")}`:"· sin configurar";
+  $("afg").hidden=!d.configured;if(d.configured&&!$("aem").value)$("aem").value=d.emails.join(", ");
+  $("atk").placeholder=d.configured?"token guardado (vacío = conservar)":"API token de Cloudflare";
+  const rows=d.hosts.map(h=>{const apps=d.apps.filter(a=>a.domain===h||a.domain.startsWith(h+"/"));
+    const tags=apps.map(a=>{const p=a.domain.slice(h.length)||"";return `<span class="tag on"><svg class="ic"><use href="#i-shield"/></svg>${p?esc(p):"todo el sitio"}<button class="ghost" style="padding:0 2px" title="Quitar protección" aria-label="Quitar protección de ${esc(a.domain)}" onclick="accSet('off','${esc(h)}','${esc(p)}')"><svg class="ic"><use href="#i-x"/></svg></button></span>`;}).join("");
+    const full=apps.some(a=>a.domain===h);
+    return `<tr data-prot="${apps.length?1:0}"><td><a class="ulink" href="https://${esc(h)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-url"/></svg><span>${esc(h)}</span></a></td>
+    <td>${tags||`<span class="tag"><svg class="ic"><use href="#i-shieldoff"/></svg>Abierto</span>`}</td>
+    <td class="acts">${d.configured?`${full?"":`<button class="pri" onclick="accSet('on','${esc(h)}','')"><svg class="ic"><use href="#i-shield"/></svg>Proteger</button>`}<button onclick="accPath('${esc(h)}')"><svg class="ic"><use href="#i-plus"/></svg>Solo una ruta</button>`:""}</td></tr>`;}).join("");
+  $("arows").innerHTML=(d.error?`<tr><td colspan=3 class="err">Cloudflare: ${esc(d.error)}</td></tr>`:"")+(rows||`<tr><td colspan=3 class="mut">Nada publicado en el túnel</td></tr>`);}
+async function accPost(o){const r=await fetch("api/access",{method:"POST",body:JSON.stringify(o)});const d=await r.json();if(d.error)alert(d.error);return d;}
+async function accCfg(){const d=await accPost({action:"config",token:$("atk").value,emails:$("aem").value});if(d.ok){$("atk").value="";loadA(true);}}
+async function accForget(){if(confirm("¿Borrar el token del celular? Las protecciones activas siguen en Cloudflare."))await accPost({action:"forget"});$("aem").value="";loadA(true);}
+async function accSet(action,host,path){const self=host===location.hostname;
+  if(action==="off"&&!confirm(`¿Quitar Cloudflare Access de ${host}${path}? Quedará abierto a internet.`))return;
+  if(action==="on"&&self&&!path&&!confirm(`Estás usando el panel desde ${host}. Al protegerlo, la página se recargará y Cloudflare te pedirá tu correo y un PIN antes de volver a entrar. ¿Continuar?`))return;
+  $("ast").textContent="· aplicando…";try{const d=await accPost({action,host,path});if(d.ok&&self){location.reload();return;}}catch(e){}loadA(true);}
+function accPath(h){const p=prompt("Ruta a proteger (ej. /admin)",h.startsWith("vault")?"/admin":"/");if(p&&p!=="/")accSet("on",h,p.startsWith("/")?p:"/"+p);else if(p==="/")accSet("on",h,"");}
+
+// ---- etiquetas para el modo tarjeta de las tablas (sin scroll horizontal) ----
+function labelTable(tb){const t=tb.closest("table");if(!t)return;const hs=[...t.querySelectorAll("thead th")].map(th=>th.textContent.trim());
+  for(const tr of tb.rows){let i=0;for(const td of tr.cells){td.dataset.label=td.colSpan>1?"":(hs[i]||"");i+=td.colSpan;}}}
+document.querySelectorAll("tbody").forEach(tb=>{labelTable(tb);new MutationObserver(()=>labelTable(tb)).observe(tb,{childList:true});});
+// ---- sidebar ----
+
+
+const WXC=[[0,"Despejado","sun"],[1,"Mayormente despejado","sun"],[2,"Parcialmente nublado","pcloud"],[3,"Nublado","cloud"],[45,"Niebla","fog"],[48,"Niebla con escarcha","fog"],[51,"Llovizna ligera","rain"],[53,"Llovizna","rain"],[55,"Llovizna intensa","rain"],[56,"Llovizna helada","rain"],[57,"Llovizna helada","rain"],[61,"Lluvia ligera","rain"],[63,"Lluvia","rain"],[65,"Lluvia intensa","rain"],[66,"Lluvia helada","rain"],[67,"Lluvia helada","rain"],[71,"Nieve ligera","snow"],[73,"Nieve","snow"],[75,"Nieve intensa","snow"],[77,"Granizo fino","snow"],[80,"Chubascos ligeros","rain"],[81,"Chubascos","rain"],[82,"Chubascos fuertes","rain"],[85,"Chubascos de nieve","snow"],[86,"Chubascos de nieve","snow"],[95,"Tormenta","storm"],[96,"Tormenta con granizo","storm"],[99,"Tormenta con granizo","storm"]];
+async function copyIp(ip,what){await clip(ip);toast(what+" copiada: "+ip);}
+async function loadNet(){try{const r=await fetch("api/net");if(!r.ok)return;const d=await r.json();let h="";const pl=d.place;
+ if(d.wx&&d.wx.temp!=null){const w=d.wx,c=WXC.find(x=>x[0]===w.code)||[0,"—","cloud"];let ic=c[2];if(!w.day&&(ic==="sun"||ic==="pcloud"))ic=ic==="sun"?"moon":"cloud";
+  const where=pl?[pl.city,pl.region,pl.country].filter(Boolean).join(", "):"ubicación aproximada";
+  h+=`<span class="dchip${w.day?"":" night"}${/rain|storm|snow/.test(ic)?" wet":""}" id="wx" title="${esc(`${c[1]} en ${where}\nSensación ${Math.round(w.feels)} °C · humedad ${w.hum} % · viento ${Math.round(w.wind)} km/h\nUbicación estimada por la IP pública${w.ok?"":" · dato antiguo"}`)}"><svg class="ic"><use href="#w-${ic}"/></svg><span class="lb">${Math.round(w.temp)}°${pl&&pl.city?" "+esc(pl.city):""}</span></span>`;}
+ const l=d.local&&d.local[0];
+ if(l)h+=`<span class="dchip btn" id="lip" onclick="copyIp('${esc(l.ip)}','IP local')" title="${esc("IP local ("+d.local.map(x=>x.ifc+" "+x.ip).join(", ")+")\nClic para copiar")}"><svg class="ic"><use href="#i-wifi"/></svg><span class="lb">${esc(l.ip)}</span></span>`;
+ if(d.pub)h+=`<span class="dchip btn" id="pip" onclick="copyIp('${esc(d.pub)}','IP pública')" title="${esc("IP pública"+(pl&&pl.isp?" · "+pl.isp:"")+"\nClic para copiar")}"><svg class="ic"><use href="#i-globe"/></svg><span class="lb">${esc(d.pub)}</span></span>`;
+ $("nets").innerHTML=h;}catch{}}
+loadNet();setInterval(loadNet,120000);
+addEventListener("unhandledrejection",e=>{if(e.reason instanceof TypeError&&/fetch/i.test(e.reason.message))e.preventDefault();});
+let LASTUPD=0;
+function clkTick(){const n=new Date(),c=$("clk");if(!c)return;$("clkt").textContent=n.toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ const ago=LASTUPD?Math.round((Date.now()-LASTUPD)/1000):null;c.classList.toggle("sync",ago!==null&&ago<1);c.classList.toggle("warn",ago===null||ago>15);
+ c.title=n.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(ago===null?" · sin datos aún":" · datos actualizados hace "+ago+" s ("+new Date(LASTUPD).toLocaleTimeString("es")+")");}
+setInterval(clkTick,1000);
+let SBM=localStorage.getItem("sbm")||"full";
+function sbMode(m){SBM=m;localStorage.setItem("sbm",m);document.body.classList.toggle("sb-mini",m==="mini");document.body.classList.toggle("sb-hide",m==="hidden");}
+function sbToggle(){if(matchMedia("(max-width:900px)").matches)return sideOpen(!$("side").classList.contains("open"));sbMode(SBM==="hidden"?(localStorage.getItem("sbprev")||"full"):(localStorage.setItem("sbprev",SBM),"hidden"));}
+document.querySelectorAll(".side nav a").forEach(a=>{if(!a.title)a.title=a.textContent.trim();});sbMode(SBM);
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="b"&&!e.target.closest?.("input,textarea,[contenteditable]")){e.preventDefault();sbToggle();}});
+function battSvg(p){const w=Math.max(1,Math.round(14*Math.min(100,Math.max(0,p))/100));return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="4" y="9" width="${w}" height="6" rx="1" fill="currentColor" stroke="none"/></svg>`;}
+async function loadDev(){try{const r=await fetch("api/device");if(!r.ok)return;const d=await r.json();const el=$("devs");
+ if(!d.ok&&d.pct==null){el.innerHTML=`<span class="dchip na" title="${esc(d.err||"sin datos")}: abre la app Termux:API en el teléfono y quítale la optimización de batería">${battSvg(0)}<span class="lb">—</span></span>`;return;}
+ const st=d.ok?"":" stale",chg=/CHARGING|FULL/.test(d.status||""),p=d.pct,t=d.temp;
+ const bc=p<=15&&!chg?"bad":p<=30&&!chg?"warn":"ok",tc=t>=45?"bad":t>=40?"warn":"ok";
+ const bt=`Batería ${p}% · ${({CHARGING:"cargando",DISCHARGING:"descargando",FULL:"llena",NOT_CHARGING:"sin cargar"})[d.status]||d.status||"?"}${d.plugged&&d.plugged!=="UNPLUGGED"?" ("+d.plugged.replace("PLUGGED_","").toLowerCase()+")":""}${d.health?" · salud "+(({GOOD:"buena",OVERHEAT:"sobrecalentada",DEAD:"agotada",COLD:"fría",OVER_VOLTAGE:"sobretensión"})[d.health]||d.health.toLowerCase()):""}${d.ok?"":" · dato antiguo: "+d.err}`;
+ el.innerHTML=`<span class="dchip ${bc}${st}" title="${esc(bt)}">${battSvg(p)}${chg?'<svg class="ic bolt"><use href="#i-bolt"/></svg>':""}<span class="lb">${p}%</span></span>`+(t!=null?`<span class="dchip ${tc}${st}" title="Temperatura de la batería: ${t.toFixed(1)} °C"><svg class="ic"><use href="#i-therm"/></svg><span class="lb">${t.toFixed(1)}°</span></span>`:"");
+}catch{}}
+loadDev();setInterval(loadDev,60000);
+
+function sideOpen(v){$("side").classList.toggle("open",v);}
+document.querySelectorAll(".side nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();sideOpen(false);goSec(a.dataset.s);}));
+const ROUTES=[...document.querySelectorAll("main section[id]")].map(x=>x.id).filter(x=>x!=="logbox");
+let GQ="";
+function route(){let id=location.hash.slice(1);if(id==="nueva"){id="apps";setTimeout(()=>{const b=$("nuevabox");if(b){b.scrollIntoView({block:"start"});$("n")?.focus();}},50);}if(!ROUTES.includes(id))id="servicios";
+  const m={rows:"apps",prows:"puertos",trows:"dominios",arows:"access"};
+  const hits=GQ?Object.entries(m).filter(([t])=>[...$(t).rows].some(r=>!r.hidden&&r.cells.length>1)).map(([,sec])=>sec):null;
+  document.querySelectorAll("main section[id]").forEach(x=>{x.hidden=x.id==="logbox"?(GQ?true:id!=="apps"||logId===null):(hits?!hits.includes(x.id):x.id!==id);});
+  document.querySelectorAll(".side nav a").forEach(a=>a.classList.toggle("on",!GQ&&a.dataset.s===id));
+  const a=document.querySelector(`.side nav a[data-s="${id}"]`);$("htitle").textContent=GQ?"Resultados de búsqueda":a?a.childNodes[1].textContent.trim():"";document.title="Bison · "+$("htitle").textContent;}
+function goSec(id){if(GQ){$("gq").value="";gsearch();}if(location.hash==="#"+id)route();else location.hash=id;scrollTo(0,0);}
+addEventListener("hashchange",()=>{route();scrollTo(0,0);});route();
+function cnt(id,v){const e=$("cnt-"+id);if(!e)return;e.hidden=v==null||v==="";e.textContent=v;}
+// ---- seguridad ----
+const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?"ahora":s<3600?`hace ${s/60|0} min`:s<86400?`hace ${s/3600|0} h`:`hace ${s/86400|0} d`;};
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return `${s/60|0}:${String(s%60).padStart(2,"0")}`;};
+let SEC=null,secAt=0;
+async function loadSec(){SEC=await(await fetch("api/security")).json();secAt=Date.now();const d=SEC;
+  $("btrust").hidden=d.session.trusted;$("dcount").textContent=`· ${d.devices.length} / ${d.max}`;cnt("seguridad",d.devices.length||"");
+  $("drows").innerHTML=d.devices.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.current?'<span class="cur">este</span>':""}</td><td class="mut">${esc(x.ua)}</td><td>${ago(x.lastSeen)}</td><td class="mut">${esc(x.lastIp)}</td><td class="mut">${new Date(x.created).toLocaleDateString()}</td>
+   <td class="acts"><button onclick="devRename('${x.id}','${esc(x.name).replace(/'/g,"&#39;")}')"><svg class="ic"><use href="#i-edit"/></svg>Renombrar</button><button class="del" onclick="devRevoke('${x.id}',${x.current})"><svg class="ic"><use href="#i-trash"/></svg>Revocar</button></td></tr>`).join("")
+   ||`<tr><td colspan=6 class="mut">Ningún dispositivo de confianza todavía</td></tr>`;
+  tick();}
+function tick(){if(!SEC)return;const s=SEC.session,el=Date.now()-secAt;
+  const left=s.idleLeft==null?null:Math.max(0,15*60e3-(Date.now()-lastInput));
+  $("sbadge").className="sbadge "+(s.trusted?"tr":"tmp");
+  $("sbadge").innerHTML=s.trusted?`<b><svg class="ic"><use href="#i-shield"/></svg>Dispositivo de confianza</b>No pide contraseña aquí`:`<b><svg class="ic"><use href="#i-clock"/></svg>Sesión temporal</b>Caduca en ${mmss(left)} sin actividad`;
+  $("kpis").innerHTML=`<div class="kpi"><small>Esta sesión</small><b>${s.trusted?'<svg class="ic" style="color:var(--ok)"><use href="#i-shield"/></svg>De confianza':'<svg class="ic" style="color:var(--warn)"><use href="#i-clock"/></svg>Temporal'}</b></div>
+   <div class="kpi"><small>${s.trusted?"Inactividad":"Caduca sin actividad en"}</small><b>${s.trusted?"Sin límite":mmss(left)}</b></div>
+   <div class="kpi"><small>El token rota en</small><b>${mmss(s.rotatesIn-el)}</b></div>
+   <div class="kpi"><small>Conectado desde</small><b style="font-size:13px">${esc(s.ip)} · ${esc(s.ua)}</b></div>`;
+  if(!s.trusted&&left<=0)location.href="/login";}
+async function devAct(action,o={}){const d=await(await fetch("api/devices",{method:"POST",body:JSON.stringify({action,...o})})).json();if(d.error)alert(d.error);loadSec();loadLog();}
+function devRename(id,n){const v=prompt("Nombre del dispositivo",n.replace(/&#39;/g,"'"));if(v)devAct("rename",{id,name:v});}
+function devRevoke(id,cur){if(confirm(cur?"¿Revocar ESTE dispositivo? Tendrás que volver a entrar con contraseña y OTP.":"¿Revocar este dispositivo? Su sesión se cierra al instante."))devAct("revoke",{id});}
+// ---- registro de accesos ----
+const EVT={login_ok:["Inicio de sesión","ok"],device_login:["Entrada por dispositivo","ok"],logout:["Salida",""],session_end:["Sesión terminada",""],
+  login_fail:["Fallo de acceso","bad"],captcha_fail:["Captcha incorrecto","bad"],locked:["IP bloqueada","bad"],device_reuse:["Token reutilizado","bad"],
+  device_trusted:["Dispositivo de confianza","ac"],device_revoked:["Dispositivo revocado","warn"],device_expired:["Dispositivo caducado","warn"],trust_limit:["Límite de dispositivos","warn"],
+  otp_enrolled:["OTP activado","ac"],action:["Acción",""],token_reveal:["Token mostrado","warn"],log_cleared:["Registro borrado","warn"]};
+const GRP={auth:["login_ok","device_login","logout","session_end"],bad:["login_fail","captcha_fail","locked","device_reuse","trust_limit"],tok:["token_reveal","log_cleared"],dev:["device_trusted","device_revoked","device_expired","device_reuse","device_login","trust_limit"],action:["action"]};
+let LOG=[];
+async function loadLog(){LOG=await(await fetch("api/accesslog?limit=800")).json();renderLog();
+  const bad=LOG.filter(x=>GRP.bad.includes(x.ev)&&Date.now()-new Date(x.t)<864e5).length;cnt("registro",bad||"");}
+function renderLog(){const f=$("lf").value,q=$("lq").value.trim().toLowerCase();
+  const l=LOG.filter(x=>(!f||GRP[f].includes(x.ev))&&(!q||`${x.ip} ${x.ua} ${x.d} ${x.host} ${x.cc}`.toLowerCase().includes(q)));
+  $("lcount").textContent=`· ${l.length} de ${LOG.length}`;
+  $("lrows").innerHTML=l.slice(0,400).map(x=>{const [n,c]=EVT[x.ev]||[x.ev,""];const dt=new Date(x.t);
+   return `<tr><td class="num" title="${dt.toLocaleString()}">${dt.toLocaleDateString(undefined,{day:"2-digit",month:"short"})} ${dt.toLocaleTimeString()}</td><td><span class="ev ${c}">${n}</span></td>
+   <td>${esc(x.ip)}${x.cc?` <span class="mut">${esc(x.cc)}</span>`:""}</td><td class="mut">${esc(x.ua)}</td><td class="mut">${esc(x.d)}${x.host&&!/^(192\.168|127\.)/.test(x.host)?` <span class="mut">· ${esc(x.host)}</span>`:""}</td></tr>`;}).join("")||`<tr><td colspan=5 class="mut">Sin eventos</td></tr>`;}
+
+// ---- filtros ----
+function filt(id){const tb=$(id);if(!tb)return;const qi=$("f-"+id+"-q"),si=$("f-"+id+"-s");if(!qi)return;
+  const q=qi.value.trim().toLowerCase(),[k,v]=(si&&si.value||"").split("=");let n=0,t=0;
+  for(const tr of tb.rows){if(tr.cells.length===1&&tr.cells[0].colSpan>1)continue;t++;const ok=(!q||tr.textContent.toLowerCase().includes(q))&&(!k||tr.dataset[k]===v);tr.hidden=!ok;if(ok)n++;}
+  const c=$("f-"+id+"-c");if(c)c.textContent=(q||k)?`${n} de ${t}`:"";}
+document.querySelectorAll("tbody").forEach(tb=>new MutationObserver(()=>{filt(tb.id);if(GQ)route();}).observe(tb,{childList:true}));
+function gsearch(){const q=$("gq").value;GQ=q.trim();["rows","prows","trows","arows"].forEach(id=>{const i=$("f-"+id+"-q");if(i){i.value=q;filt(id);}});route();}
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("gq").focus();$("gq").select();}});
+
+// ---- Servicios y visor ----
+let SV=null;const VIEWS_OPEN=[];let vCur=null;
+const upt=s=>s==null||isNaN(s)?"":s<60?s+" s":s<3600?Math.floor(s/60)+" min":s<86400?Math.floor(s/3600)+" h "+Math.floor(s%3600/60)+" min":Math.floor(s/86400)+" d "+Math.floor(s%86400/3600)+" h";
+const hlinks=hs=>(hs||[]).map(h=>`<a class="dl${h.protected?" prot":""}" href="https://${esc(h.host)}" target="_blank" rel="noopener" title="${h.protected?'Protegido con Cloudflare Access':'Público'}"><svg class="ic"><use href="#i-${h.protected?'shield':'globe'}"/></svg><span>${esc(h.host)}</span><svg class="ic ar"><use href="#i-link"/></svg></a>`).join("");
+let LM=localStorage.getItem("lm")||(location.protocol==="http:"?"lan":"tun");
+function setLM(m){LM=m;localStorage.setItem("lm",m);renderSvc();}
+const lanHost=()=>location.protocol==="http:"?location.hostname:(SV&&SV.lanIp);
+const NOHTTP=new Set([22,3306,5432,6379,8022,27017]);
+const flinks=fr=>{const h=lanHost();return h?(fr||[]).filter(p=>!NOHTTP.has(+p)).map(p=>`<a class="dl" href="http://${h}:${p}/" target="_blank" rel="noopener" title="Red local: solo funciona conectado a la misma red que el servidor"><svg class="ic"><use href="#i-wifi"/></svg><span>${h}:${p}</span><svg class="ic ar"><use href="#i-link"/></svg></a>`).join(""):"";};
+const lnk=(hosts,lan)=>LM==="lan"?(flinks(lan)||'<span class="dl none"><svg class="ic"><use href="#i-wifi"/></svg><span>Sin acceso en la red local</span></span>'):hlinks(hosts);
+const dls=l=>l?`<div class="sdl">${l}</div>`:"";
+const row=a=>{a=a.filter(Boolean);return a.length?`<div class="srow">${a.join("")}</div>`:"";};
+const head=(ic,name,sub,st,subMono)=>`<div class="sch"><span class="stile"><svg class="ic"><use href="#${ic}"/></svg></span><div class="stt"><h3 title="${esc(name)}">${esc(name)}</h3>${sub?`<span class="ssub${subMono?" mono-s":""}" title="${sub.replace(/<[^>]+>/g,"")}">${sub}</span>`:""}</div>${st?`<span class="sst ${st[0]}"><i></i>${esc(st[1])}</span>`:""}</div>`;
+async function loadSvc(force){try{const r=await fetch("api/services"+(force?"?force":""));if(!r.ok)return;SV=await r.json();renderSvc();}catch{}}
+function svcMatch(x,q,f,kind){const txt=[x.name,x.info,x.root,...(x.ports||[]),x.port,...(x.front||[]),...(x.hosts||[]).map(h=>h.host)].join(" ").toLowerCase();
+  if(q&&!txt.includes(q))return false;const on=kind==="svc"?x.state==="run":kind==="app"?x.state==="online":true;
+  if(f==="run")return on;if(f==="down")return !on;if(f==="pub")return (x.hosts||[]).length>0;if(f==="view")return !!x.view;return true;}
+
+const SVC_IC={adminer:"i-db",mariadb:"i-db",mysqld:"i-db",postgres:"i-db",redis:"i-db",cloudflared:"i-cloud","code-server":"i-code",crond:"i-clock",filebrowser:"i-folder",gitea:"i-git",glances:"i-chart","mcs-daemon":"i-server","mcs-web":"i-server",nginx:"i-globe","php-fpm":"i-code",pm2panel:"i-grid","ssh-agent":"i-key",sshd:"i-term",ttyd:"i-term","telegram-bot":"i-send","uptime-kuma":"i-chart",vaultwarden:"i-lock","bison-panel":"i-grid"};
+const svcIcon=n=>SVC_IC[n]||"i-server";
+function renderSvc(){if(!SV)return;const q=$("sq").value.trim().toLowerCase(),f=$("ss").value;
+  const S=SV.services,on=S.filter(x=>x.state==="run").length,doms=new Set([...S,...SV.apps,...SV.webs,...SV.other].flatMap(x=>(x.hosts||[]).map(h=>h.host)));
+  $("skpi").innerHTML=`<div class="kpi"><small>Servicios activos</small><b>${on} / ${S.length}</b></div><div class="kpi"><small>Apps PM2 en línea</small><b>${SV.apps.filter(a=>a.state==="online").length} / ${SV.apps.length}</b></div><div class="kpi"><small>Dominios publicados</small><b>${doms.size}</b></div><div class="kpi"><small>Con visor</small><b>${S.filter(x=>x.view).length}</b></div>`;
+  document.querySelectorAll(".seg [data-lm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lm===LM));$("lmip").textContent=LM==="lan"&&lanHost()?"IP local "+lanHost():"";
+  const cnt=$("cnt-servicios");if(cnt){cnt.hidden=false;cnt.textContent=on+"/"+S.length;}
+  const ib=(fn,ic,t,cls="")=>`<button class="ghost ib ${cls}" onclick="${fn}" title="${t}" aria-label="${t}"><svg class="ic"><use href="#i-${ic}"/></svg></button>`;
+  const card=(x)=>{const run=x.state==="run",st=run?(x.ports.length&&!x.listen.length?["warn","sin puerto"]:["ok",upt(x.secs)]):x.state==="down"?["bad","detenido"]:["gray",x.state];
+    const ports=x.ports.map(p=>`<span class="pb${x.listen.includes(p)?"":" off"}" title="${x.listen.includes(p)?"Escuchando":"Configurado, sin escuchar"}">:${p}</span>`);
+    const ng=(LM!=="lan"&&x.front.length)?x.front.map(p=>`<span class="pb soft" title="Publicado por nginx">nginx :${p}</span>`):[];
+    return `<div class="sc${run?"":" down"}">${head(svcIcon(x.name),x.name,esc(x.info||"Servicio runit"),st)}
+    ${row([...ports,...ng])}${dls(lnk(x.hosts,x.lan))}
+    <div class="sfoot2">${x.cred?`<span class="scred" title="Credencial guardada"><svg class="ic"><use href="#i-key"/></svg><b>${x.cred.user?esc(x.cred.user):"credencial"}</b>${ib(`copyUser('${x.name}')`,"user","Copiar usuario")}${x.cred.pass?ib(`copyPass('${x.name}')`,"copy","Copiar contraseña"):""}</span>`:""}<span class="sacts">
+    ${run?ib(`svcAct('${x.name}','restart')`,"restart","Reiniciar "+x.name)+(x.crit?"":ib(`svcAct('${x.name}','stop')`,"stop","Detener "+x.name,"del")):ib(`svcAct('${x.name}','start')`,"play","Iniciar "+x.name)}
+    ${x.view?`<button class="pri sm" onclick="openView('${x.name}')" ${run?"":"disabled"}><svg class="ic"><use href="#i-window"/></svg>${x.auto?"Entrar":"Ver aquí"}</button>`:""}</span></div></div>`;};
+  const S2=S.filter(x=>svcMatch(x,q,f,"svc")),A=SV.apps.filter(x=>svcMatch(x,q,f,"app")),W=(f==="run"||f==="down"||f==="view")?[]:SV.webs.filter(x=>svcMatch(x,q,f,"web")),O=(f==="run"||f==="down"||f==="view")?[]:SV.other.filter(x=>svcMatch(x,q,f,"web"));
+  let h="";
+  if(S2.length)h+=`<div class="sgrp">Servicios del sistema <span>${S2.length}</span></div><div class="svc">${S2.map(card).join("")}</div>`;
+  if(A.length)h+=`<div class="sgrp">Apps PM2 <span>${A.length}</span></div><div class="svc">${A.map(a=>{const on=a.state==="online";return `<div class="sc${on?"":" down"}">${head("i-apps",a.name,"App PM2 #"+a.id,[on?"ok":"bad",on?upt(a.secs):a.state])}
+    ${row([a.port?`<span class="pb">:${a.port}</span>`:"",on?`<span class="pb soft">${(a.mem/1048576).toFixed(0)} MB</span>`:"",on?`<span class="pb soft">${a.cpu}% CPU</span>`:""])}${dls(lnk(a.hosts,a.lan))}
+    <div class="sfoot2"><span class="sacts">${ib("goSec('apps')","apps","Gestionar en Apps")}</span></div></div>`;}).join("")}</div>`;
+  if(W.length)h+=`<div class="sgrp">Sitios web (nginx) <span>${W.length}</span></div><div class="svc">${W.map(w=>`<div class="sc">${head("i-"+(w.php?"code":"file"),"Puerto "+w.port,esc((w.root||"").replace(HOME,"~"))+(w.file?" · "+esc(w.file):""),["ok",w.php?"PHP":"estático"],1)}${dls(lnk(w.hosts,w.lan))}<div class="sfoot2 empty"></div></div>`).join("")}</div>`;
+  if(O.length)h+=`<div class="sgrp">Otros publicados en el túnel <span>${O.length}</span></div><div class="svc">${O.map(o=>`<div class="sc">${head("i-link","Puerto "+o.port,esc(SVCS[o.port]||"Publicado en el túnel"))}${dls(LM==="lan"?lnk([],[]):hlinks(o.hosts))}<div class="sfoot2 empty"></div></div>`).join("")}</div>`;
+  $("sbody").innerHTML=h||'<p class="mut">Sin resultados.</p>';
+  const opts=S.filter(x=>x.view&&x.state==="run");$("vadd").innerHTML='<option value="">+ Abrir…</option>'+opts.map(x=>`<option value="${x.name}">${esc(x.name)}</option>`).join("");
+  $("vquick").innerHTML=opts.length?opts.map(x=>`<button onclick="openView('${x.name}')"><svg class="ic"><use href="#${svcIcon(x.name)}"/></svg>${esc(x.name)}${x.auto?' <span class="mut">· entrar</span>':""}</button>`).join(""):'<span class="mut">No hay apps con visor en marcha.</span>';}
+async function svcAct(name,action){
+  if(action==="stop"&&!confirm(`¿Detener ${name}?`))return;if(action==="restart"&&name===SELF&&!confirm("¿Reiniciar el panel? Se recargará en unos segundos."))return;
+  const r=await fetch("api/services",{method:"POST",body:JSON.stringify({name,action})});const d=await r.json().catch(()=>({}));
+  if(!r.ok)return alert(d.error||"Error");if(name===SELF)return setTimeout(()=>location.reload(),4000);
+  if(action!=="start"&&action!=="restart")vClose(name);else{const f=document.querySelector(`#vframes iframe[data-v="${name}"]`);if(f)setTimeout(()=>f.src=f.src,1500);}
+  setTimeout(()=>loadSvc(true),800);}
+function vTrack(f){try{const w=f.contentWindow;["pointerdown","keydown","wheel","touchstart"].forEach(e=>w.addEventListener(e,()=>{lastInput=Date.now();},{passive:true,capture:true}));}catch{}}
+function openView(name){goSec("visor");if(!VIEWS_OPEN.includes(name)){VIEWS_OPEN.push(name);const f=document.createElement("iframe");f.dataset.v=name;const sv=SV&&SV.services.find(x=>x.name===name);f.src=sv&&sv.auto?`/view/${name}/__login`:`/view/${name}/`;f.setAttribute("allow","clipboard-read; clipboard-write; fullscreen");f.addEventListener("load",()=>vTrack(f));$("vframes").appendChild(f);}vShow(name);}
+function vShow(name){vCur=name;document.querySelectorAll("#vframes iframe").forEach(f=>f.hidden=f.dataset.v!==name);$("vempty").hidden=VIEWS_OPEN.length>0;
+  $("vtabs").innerHTML=VIEWS_OPEN.map(n=>`<span class="vt ${n===name?"on":""}" onclick="vShow('${n}')">${esc(n)}<i onclick="event.stopPropagation();vClose('${n}')" title="Cerrar">×</i></span>`).join("");
+  const c=$("cnt-visor");c.hidden=!VIEWS_OPEN.length;c.textContent=VIEWS_OPEN.length;const fr=document.querySelector(`#vframes iframe[data-v="${name}"]`);if(fr)setTimeout(()=>{try{fr.contentWindow.focus();}catch{}},50);}
+function vClose(name){const i=VIEWS_OPEN.indexOf(name);if(i<0)return;VIEWS_OPEN.splice(i,1);const f=document.querySelector(`#vframes iframe[data-v="${name}"]`);if(f)f.remove();vShow(vCur===name?(VIEWS_OPEN[Math.max(0,i-1)]||null):vCur);}
+function vReload(){const f=document.querySelector(`#vframes iframe[data-v="${vCur}"]`);if(f)f.src=f.src;}
+function vPop(){if(vCur)open(`/view/${vCur}/`,"_blank","noopener");}
+function vFull(){const v=$("visor");document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen();}
+
+// ---- Perfil, cuenta, OTP y credenciales ----
+let PROF=null;
+const initials=n=>(String(n||"?").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2)||"?").toUpperCase();
+function paintAv(el,p){if(p.avatar){el.style.backgroundImage=`url("${p.avatar}")`;el.textContent="";}else{el.style.backgroundImage="";el.textContent=initials(p.name||p.user);}}
+async function loadProf(){try{const r=await fetch("api/profile");if(!r.ok)return;PROF=await r.json();}catch{return;}
+  paintAv($("meav"),PROF);paintAv($("pav"),PROF);$("mename").textContent=PROF.name||PROF.user;$("meuser").textContent="@"+PROF.user+(PROF.trusted?" · confianza":"");
+  if(document.activeElement!==$("pname"))$("pname").value=PROF.name;if(document.activeElement!==$("auser"))$("auser").value=PROF.user;
+  const on=PROF.otp.enabled;$("acodel").hidden=!on;$("ocodel").hidden=!on;$("obtnOff").hidden=!on;$("osetupl").textContent=on?"Regenerar":"Activar";
+  $("otpst").innerHTML=on?`<b class="st-ok">Activado</b> <span class="mut">desde ${PROF.otp.created?new Date(PROF.otp.created).toLocaleDateString():"?"}. Se pide al entrar y para ver tokens.</span>`:`<b class="st-off">Desactivado</b> <span class="mut">Solo se pide contraseña y captcha. Para ver tokens se pide la contraseña.</span>`;
+  $("ainfo").textContent=PROF.passFromEnv?"La contraseña actual viene del servicio (PANEL_PASS). Al cambiarla se guarda cifrada (scrypt) en ~/.config/bison/panel-auth.json.":PROF.passChanged?"Último cambio: "+new Date(PROF.passChanged).toLocaleString():"";
+  renderCreds();}
+function pickAvatar(f){if(!f)return;if(!/^image\//.test(f.type))return alert("Elige una imagen");const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const S=256,c=document.createElement("canvas");c.width=c.height=S;const k=Math.max(S/img.width,S/img.height),w=img.width*k,h=img.height*k;const g=c.getContext("2d");g.drawImage(img,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(u);
+    let d=c.toDataURL("image/webp",.85);if(!d.startsWith("data:image/webp"))d=c.toDataURL("image/jpeg",.85);setAvatar(d);};img.onerror=()=>alert("No se pudo leer la imagen");img.src=u;}
+async function setAvatar(d){const r=await fetch("api/profile",{method:"POST",body:JSON.stringify({avatar:d})});const j=await r.json();if(j.error)return alert(j.error);loadProf();}
+async function saveProfile(){const r=await fetch("api/profile",{method:"POST",body:JSON.stringify({name:$("pname").value})});const j=await r.json();$("pmsg").textContent=j.error||"Guardado";setTimeout(()=>$("pmsg").textContent="",2500);loadProf();}
+function pwStr(){const p=$("anew").value;let s=0;if(p.length>=10)s++;if(p.length>=14)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;$("astr").textContent=p?["muy débil","débil","regular","buena","fuerte","muy fuerte"][s]:"";}
+async function changePass(){const n=$("anew").value;if(n&&n!==$("anew2").value)return $("amsg").textContent="Las contraseñas nuevas no coinciden";
+  $("amsg").textContent="…";const r=await fetch("api/account/password",{method:"POST",body:JSON.stringify({user:$("auser").value,current:$("acur").value,next:n,code:$("acode").value,logoutOthers:$("aout").checked})});const j=await r.json();
+  if(j.error){$("amsg").textContent=j.error;return;}["acur","anew","anew2","acode"].forEach(i=>$(i).value="");$("astr").textContent="";$("amsg").textContent="Listo"+(j.closed?` · ${j.closed} sesiones cerradas`:"");loadProf();loadSec&&loadSec();}
+let otpTok=null;
+async function otpAct(action){if(action==="disable"&&!confirm("¿Desactivar el OTP? Solo quedará la contraseña para entrar al panel."))return;$("omsg").textContent="";
+  const r=await fetch("api/account/otp",{method:"POST",body:JSON.stringify({action,pass:$("ocur").value,code:$("ocode").value})});const j=await r.json();
+  if(j.error)return $("omsg").textContent=j.error;$("ocur").value="";$("ocode").value="";
+  if(action==="setup"){otpTok=j.tok;$("otpqr").innerHTML=j.qr;$("otpsec").textContent=j.secret.replace(/(.{4})/g,"$1 ").trim();$("otpnew").hidden=false;$("onewc").value="";$("onewc").focus();}else loadProf();}
+async function otpConfirm(){const r=await fetch("api/account/otp",{method:"POST",body:JSON.stringify({action:"confirm",tok:otpTok,code:$("onewc").value})});const j=await r.json();
+  if(j.error)return $("omsg").textContent=j.error;$("otpnew").hidden=true;$("otpqr").innerHTML="";$("otpsec").textContent="";$("omsg").textContent="";alert("OTP configurado. Desde ahora usa el código nuevo.");loadProf();}
+const CRED_USE={filebrowser:"Entrada automática en el visor","code-server":"Entrada automática en el visor",mariadb:"Adminer entra solo",postgres:"Adminer (si no hay MariaDB)",ttyd:"Terminal sin pedir clave",adminer:"Adminer"};
+function renderCreds(){if(!PROF)return;const l=PROF.creds;cnt("perfil",l.length||"");
+  $("crows").innerHTML=l.length?l.map(c=>`<tr><td><b>${esc(c.svc)}</b><div class="mut" style="font-size:11.5px">${esc(c.from)}</div></td><td>${esc(c.user)||'<span class="mut">—</span>'}</td><td>${c.hasPass?'<span class="mono">••••••••</span>':'<span class="mut">—</span>'}</td><td class="mut">${CRED_USE[c.svc]||"Copiar desde Servicios"}</td>
+   <td class="acts">${c.user?`<button onclick="copyUser('${esc(c.svc)}')"><svg class="ic"><use href="#i-copy"/></svg>Usuario</button>`:""}${c.hasPass?`<button onclick="copyPass('${esc(c.svc)}')"><svg class="ic"><use href="#i-copy"/></svg>Contraseña</button>`:""}<button onclick="credEdit('${esc(c.svc)}')"><svg class="ic"><use href="#i-edit"/></svg></button><button class="del" onclick="credRm('${esc(c.svc)}')"><svg class="ic"><use href="#i-trash"/></svg></button></td></tr>`).join(""):'<tr><td colspan=5 class="mut">Aún no hay credenciales. Carga tu archivo arriba.</td></tr>';
+  const names=[...new Set([...(SV?SV.services.map(x=>x.name):[]),"mariadb","postgres"])].sort();$("csvc").innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join("");}
+async function credFile(f){if(!f)return;if(f.size>60000)return alert("Archivo demasiado grande");const text=await f.text();
+  const r=await fetch("api/creds",{method:"POST",body:JSON.stringify({action:"import",text})});const j=await r.json();if(j.error)return alert(j.error);
+  $("cmsg").innerHTML=`Cargadas: <b>${j.added.map(esc).join(", ")||"ninguna"}</b>${j.ignored.length?` · ignoradas: <span class="mut">${j.ignored.map(esc).join(", ")}</span>`:""}`;loadProf();loadSvc(true);}
+(()=>{const d=$("cdrop");["dragenter","dragover"].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add("on");}));["dragleave","drop"].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove("on");}));d.addEventListener("drop",ev=>credFile(ev.dataTransfer.files[0]));})();
+function credEdit(svc){const c=PROF.creds.find(x=>x.svc===svc);$("csvc").value=svc;$("cuser").value=c?c.user:"";$("cpass").value="";$("cpass").focus();}
+async function credSet(){const r=await fetch("api/creds",{method:"POST",body:JSON.stringify({action:"set",svc:$("csvc").value,user:$("cuser").value,pass:$("cpass").value})});const j=await r.json();if(j.error)return alert(j.error);$("cuser").value="";$("cpass").value="";loadProf();loadSvc(true);}
+async function credRm(svc){if(!confirm(`¿Quitar la credencial de ${svc}?`))return;await fetch("api/creds",{method:"POST",body:JSON.stringify({action:"rm",svc})});loadProf();loadSvc(true);}
+async function credClear(){if(!confirm("¿Borrar todas las credenciales guardadas en el panel? (tu archivo original no se toca)"))return;await fetch("api/creds",{method:"POST",body:JSON.stringify({action:"clear"})});loadProf();loadSvc(true);}
+async function clip(t){try{await navigator.clipboard.writeText(t);}catch{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}}
+function toast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f6feb;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;z-index:99;box-shadow:0 6px 20px #0008";document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2200);}
+function copyUser(svc){const c=(PROF&&PROF.creds.find(x=>x.svc===svc))||{};const s=SV&&SV.services.find(x=>x.name===svc);const u=c.user||(s&&s.cred&&s.cred.user)||"";clip(u);toast("Usuario copiado");}
+async function copyPass(svc){const go=async b=>{const r=await fetch("api/creds/reveal",{method:"POST",body:JSON.stringify({svc,...b})});const d=await r.json();if(!d.error){await clip(d.value);toast("Contraseña copiada (bórrala del portapapeles al terminar)");}return d;};
+  if(PROF&&PROF.trusted){const d=await go({});if(d.error)alert(d.error);return;}askStep("Copiar contraseña de "+svc,v=>go(stepBody(v)));}
+// ---- logs ----
+async function flushApp(){if(logId===null)return;if(!confirm("¿Vaciar los logs de esta app? No se pueden recuperar."))return;
+  const d=await(await fetch("api/action",{method:"POST",body:JSON.stringify({action:"flush",id:logId})})).json();if(d.error)alert(d.error);logs(logId);}
+async function flushAll(){if(!confirm("¿Vaciar los logs de TODAS las apps de PM2? No se pueden recuperar."))return;
+  const d=await(await fetch("api/action",{method:"POST",body:JSON.stringify({action:"flush",id:"all"})})).json();if(d.error)alert(d.error);if(logId!==null)logs(logId);}
+function closeLogs(){logId=null;route();}
+async function clearLog(){const days=+$("lclr").value;
+  if(!confirm(days?`¿Borrar los eventos del registro con más de ${days} días? No se pueden recuperar.`:"¿Borrar TODO el registro de accesos? No se puede recuperar."))return;
+  const d=await(await fetch("api/accesslog/clear",{method:"POST",body:JSON.stringify({days})})).json();if(d.error)alert(d.error);else loadLog();}
+// ---- tokens ----
+const otpdlg=$("otpdlg");let revealId=null,revealT={};
+async function loadTok(){const l=await(await fetch("api/tokens")).json();cnt("tokens",l.filter(x=>x.set).length||"");
+  $("krows").innerHTML=l.map(x=>`<tr><td><b>${esc(x.label)}</b>${x.note?`<div class="mut" style="font-size:12px">${esc(x.note)}</div>`:""}</td><td class="mut"><code>${esc(x.where)}</code></td>
+   <td id="kv-${x.id}">${x.set?`<span class="mono">••••••••${esc(x.hint)}</span> <span class="mut">${x.len} caracteres</span>`:x.revealable?'<span class="mut">no configurado</span>':'<span class="mut">cifrado</span>'}</td>
+   <td class="acts" id="ka-${x.id}">${x.set&&x.revealable?`<button onclick="askReveal('${x.id}','${esc(x.label).replace(/'/g,"&#39;")}')"><svg class="ic"><use href="#i-eye"/></svg>Ver</button>`:""}</td></tr>`).join("");}
+let dlgCb=null;const otpMode=()=>!PROF||PROF.otp.enabled;
+function askStep(title,cb){dlgCb=cb;const o=otpMode(),c=$("otpc");$("otpt").textContent=title+(o?" · código OTP":" · tu contraseña");c.type=o?"text":"password";c.inputMode=o?"numeric":"text";c.maxLength=o?6:200;c.placeholder=o?"000000":"Contraseña";c.autocomplete=o?"one-time-code":"current-password";c.value="";$("otpe").textContent="";otpdlg.showModal();setTimeout(()=>c.focus(),50);}
+const stepBody=v=>otpMode()?{code:v}:{pass:v};
+function askReveal(id,label){revealId=id;askStep("Ver «"+label.replace(/&#39;/g,"'")+"»",async v=>{const r=await fetch("api/tokens/reveal",{method:"POST",body:JSON.stringify({id,...stepBody(v)})});const d=await r.json();if(!d.error)showTok(id,d.value);return d;});}
+$("otpc").addEventListener("input",e=>{if(!otpMode())return;e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);if(e.target.value.length===6)$("otpf").requestSubmit();});
+$("otpf").addEventListener("submit",async ev=>{ev.preventDefault();const d=await dlgCb($("otpc").value);
+  if(d&&d.error){$("otpe").textContent=d.error;$("otpc").value="";$("otpc").focus();return;}otpdlg.close();});
+function showTok(id,v){let s=30;$("kv-"+id).innerHTML=`<span class="mono" id="kt-${id}">${esc(v)}</span>`;
+  $("ka-"+id).innerHTML=`<button onclick="copyTok('${id}')"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><button onclick="hideTok('${id}')"><svg class="ic"><use href="#i-x"/></svg>Ocultar <span id="kc-${id}">30</span>s</button>`;
+  clearInterval(revealT[id]);revealT[id]=setInterval(()=>{s--;const c=$("kc-"+id);if(c)c.textContent=s;if(s<=0)hideTok(id);},1000);}
+function hideTok(id){clearInterval(revealT[id]);loadTok();}
+async function copyTok(id){const el=$("kt-"+id),v=el.textContent;try{await navigator.clipboard.writeText(v);}catch(e){const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand("copy");sel.removeAllRanges();}
+  const b=$("ka-"+id).querySelector("button");if(b){b.lastChild.textContent="Copiado";setTimeout(()=>{if(b.isConnected)b.lastChild.textContent="Copiar";},1500);}}
+tyUI();load();loadT();loadP();loadA();loadSec();loadLog();loadTok();setInterval(load,4000);setInterval(loadT,30000);setInterval(loadA,60000);setInterval(loadSec,30000);setInterval(loadLog,60000);setInterval(tick,1000);loadSvc();loadProf();setInterval(loadProf,60000);setInterval(()=>{if(!document.hidden&&(location.hash==='#servicios'||!SV))loadSvc();},10000);
+</script></body></html>

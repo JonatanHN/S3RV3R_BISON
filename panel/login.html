@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Bison Panel · © 2026 JonatanHN (https://github.com/JonatanHN) · Apache-2.0 -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzJmODFmNyIgZD0iTTcgNDBDNyAzNiA5IDMyIDEyIDMwIDEzIDI3IDEzLjUgMjQuNSAxMyAyMS41IDE1LjUgMjMuNSAxNyAyNiAxNyAyOC41IDIwIDE5LjUgMjUgMTIuNSAzMS41IDExLjUgMzcgMTAuOCA0MSAxNCA0NCAxOCA0NyAyMS41IDUxIDIyLjUgNTQuNSAyNC41IDU3LjUgMjYuNSA1OC41IDMwIDU3LjUgMzMuNUw1OSA0Mi41IDU3IDQyLjUgNTYuMyAzNy41IDU1LjggNTNINTEuNkw1MC40IDQxLjhDNDYgNDMgNDEuNSA0MyAzNy4zIDQyTDM2LjQgNTMuNUgzMS44TDMwLjIgNDYuNiAyNy4yIDQ5LjYgMjQuNCA0Ny40IDIxLjQgNTAuNCAxOC44IDQ2LjggMTUuNiA0OSAxMy40IDQ1LjRDMTAuNiA0NS4yIDguNCA0My42IDcgNDEuNVoiLz48Y2lyY2xlIGN4PSIxMy4yIiBjeT0iMzUuMiIgcj0iMS41IiBmaWxsPSIjMGQxMTE3Ii8+PC9zdmc+"><title>Bison · Acceso</title>
+<style>
+:root{--bg:#0f1115;--card:#161a21;--line:#262b36;--tx:#e6e9ef;--mut:#8b93a5;--ok:#3fb950;--bad:#f85149;--ac:#58a6ff;--ac2:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--tx);
+ background:radial-gradient(900px 500px at 15% -10%,#2f81f71f,transparent 60%),radial-gradient(800px 500px at 110% 110%,#7c3aed1f,transparent 60%),var(--bg)}
+.card{width:min(400px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;box-shadow:0 20px 60px #0007;overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}.brand img{width:42px;height:42px;border-radius:11px}
+h1{font-size:17px;margin:0}.sub{color:var(--mut);font-size:12.5px;margin:1px 0 0}
+.stepper{display:flex;align-items:center;gap:10px;margin:0 0 20px}
+.st{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.st i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:12px;border:1.5px solid var(--line);background:var(--bg);transition:all .2s}
+.st.on{color:var(--tx)}.st.on i{border-color:var(--ac);color:#fff;background:linear-gradient(135deg,#2f81f7,#7c3aed)}
+.st.done{color:var(--tx)}.st.done i{border-color:var(--ok);background:#163a22;color:var(--ok)}
+.bar{flex:1;height:2px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}.bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2f81f7,#7c3aed);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.stepper.s2 .bar::after{transform:scaleX(1)}
+.panes{display:grid}.pane{grid-area:1/1;transition:opacity .22s,transform .22s}.pane.off{opacity:0;transform:translateX(24px);pointer-events:none;visibility:hidden}.pane.back.off{transform:translateX(-24px)}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
+input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit}
+input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #58a6ff22}
+.pw{position:relative}.pw input{padding-right:40px}.pw button{position:absolute;right:4px;top:4px;bottom:4px;width:34px;margin:0;padding:0;background:none;border:0;color:var(--mut);display:grid;place-items:center;cursor:pointer}.pw button:hover{color:var(--tx)}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{display:flex;gap:8px;margin-bottom:8px}.cap #ci{flex:1;background:#fff;border-radius:9px;height:56px;overflow:hidden;display:grid;place-items:center}.cap #ci svg{height:56px;width:auto}
+.sq{width:46px;flex:none;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;cursor:pointer}.sq:hover{border-color:var(--ac)}
+.capin{font:600 16px ui-monospace,Consolas,monospace;letter-spacing:.2em}
+.go{width:100%;margin-top:18px;background:linear-gradient(135deg,#2f81f7,#6d4aed);color:#fff;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.go:hover{filter:brightness(1.08)}.go:disabled{opacity:.6;cursor:wait}
+.who{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13px}
+.who .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2f81f7,#7c3aed);display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+.who b{flex:1}.who a{color:var(--ac);cursor:pointer;font-size:12.5px;text-decoration:none}.who a:hover{text-decoration:underline}
+.otp{display:flex;gap:8px;justify-content:space-between;margin-top:4px}
+.otp input{width:46px;height:54px;padding:0;text-align:center;font:600 22px ui-monospace,Consolas,monospace;border-radius:10px}
+.otp input:nth-child(3){margin-right:8px}
+.hint{color:var(--mut);font-size:12px;margin-top:8px;display:flex;justify-content:space-between}
+.err{color:#ffa198;font-size:13px;min-height:18px;margin-top:12px}
+.qr{background:#fff;border-radius:12px;padding:10px;width:184px;margin:12px auto 8px}.qr svg{display:block;width:100%;height:auto}
+.sec{font:12px ui-monospace,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;user-select:all}
+.steps{color:var(--mut);font-size:12.5px;margin:12px 0 0;padding-left:18px}.steps li{margin:3px 0}
+.trust{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13px;color:var(--tx)}
+.trust:hover{border-color:#3a4252}.trust input{position:absolute;opacity:0;width:0;height:0}
+.trust .tg{position:relative;width:34px;height:20px;border-radius:999px;background:#30363d;flex:none;margin-top:1px;transition:background .15s}
+.trust .tg::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#c9d1d9;transition:transform .15s}
+.trust input:checked+.tg{background:var(--ac)}.trust input:checked+.tg::after{transform:translateX(14px);background:#fff}
+.trust input:focus-visible+.tg{outline:2px solid var(--ac);outline-offset:2px}
+.trust small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px;line-height:1.35}
+[hidden]{display:none!important}
+body{grid-template-rows:1fr auto}.credit{margin:14px 0 18px;font-size:11.5px;color:var(--mut);text-align:center}.credit a{color:var(--mut)}.credit a:hover{color:var(--tx)}
+@media(max-width:380px){.otp input{width:40px;height:50px}.card{padding:22px 18px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6M1 1l22 22M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</defs></svg>
+<div class="card">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzJmODFmNyIgZD0iTTcgNDBDNyAzNiA5IDMyIDEyIDMwIDEzIDI3IDEzLjUgMjQuNSAxMyAyMS41IDE1LjUgMjMuNSAxNyAyNiAxNyAyOC41IDIwIDE5LjUgMjUgMTIuNSAzMS41IDExLjUgMzcgMTAuOCA0MSAxNCA0NCAxOCA0NyAyMS41IDUxIDIyLjUgNTQuNSAyNC41IDU3LjUgMjYuNSA1OC41IDMwIDU3LjUgMzMuNUw1OSA0Mi41IDU3IDQyLjUgNTYuMyAzNy41IDU1LjggNTNINTEuNkw1MC40IDQxLjhDNDYgNDMgNDEuNSA0MyAzNy4zIDQyTDM2LjQgNTMuNUgzMS44TDMwLjIgNDYuNiAyNy4yIDQ5LjYgMjQuNCA0Ny40IDIxLjQgNTAuNCAxOC44IDQ2LjggMTUuNiA0OSAxMy40IDQ1LjRDMTAuNiA0NS4yIDguNCA0My42IDcgNDEuNVoiLz48Y2lyY2xlIGN4PSIxMy4yIiBjeT0iMzUuMiIgcj0iMS41IiBmaWxsPSIjMGQxMTE3Ii8+PC9zdmc+" alt="Bison"><div><h1>Bison · Panel</h1><p class="sub" id="sub">Acceso protegido</p></div></div>
+  <div class="stepper" id="stp"><div class="st on" id="st1"><i>1</i>Cuenta</div><div class="bar"></div><div class="st" id="st2"><i>2</i><span id="st2l">Verificación</span></div></div>
+  <div class="panes">
+    <form class="pane" id="p1" autocomplete="on">
+      <label for="u">Usuario</label><input id="u" name="username" autocomplete="username" required autofocus>
+      <label for="p">Contraseña</label><div class="pw"><input id="p" name="password" type="password" autocomplete="current-password" required><button type="button" id="pv" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+      <label for="k">Escribe los caracteres de la imagen</label>
+      <div class="cap"><div id="ci" aria-label="Imagen captcha"></div><button type="button" class="sq" id="cr" title="Otra imagen" aria-label="Otra imagen"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+      <input id="k" class="capin" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="8" required>
+      <button class="go" id="b1">Continuar <svg class="ic"><use href="#i-arrow"/></svg></button>
+    </form>
+    <form class="pane off" id="p2">
+      <div class="who"><span class="av" id="av">?</span><b id="wn"></b><a id="bk">Cambiar</a></div>
+      <div id="enr" hidden>
+        <ol class="steps"><li>Abre Google Authenticator, Authy, 1Password o similar.</li><li>Escanea el código QR (o escribe la clave).</li><li>Escribe el código de 6 dígitos para confirmar.</li></ol>
+        <div class="qr" id="qr"></div><div class="sec" id="sec"></div>
+      </div>
+      <label>Código de tu app de autenticación</label>
+      <div class="otp" id="otp"><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" aria-label="Dígito 6"></div>
+      <div class="hint"><span>Cambia cada 30 segundos</span><span id="exp"></span></div>
+      <label class="trust" for="tr"><input type="checkbox" id="tr"><span class="tg"></span><span><b>Confiar en este dispositivo</b><small>No volver a pedir contraseña ni código aquí (máx. 10 dispositivos). Solo en equipos tuyos.</small></span></label>
+      <button class="go" id="b2"><svg class="ic"><use href="#i-lock"/></svg>Entrar</button>
+    </form>
+  </div>
+  <div class="err" id="e" role="alert"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let capId=null,pre=null,enroll=null,expAt=0,nocode=false;
+const boxes=[...$("otp").querySelectorAll("input")];
+async function cap(){$("k").value="";try{const r=await fetch("auth/captcha",{cache:"no-store"});const d=await r.json();if(d.id){capId=d.id;$("ci").innerHTML=d.svg;}else{capId=null;$("ci").textContent=d.error||"";}}catch(x){}}
+function go(n,isEnroll){const s2=n===2;$("p1").classList.toggle("off",s2);$("p1").classList.toggle("back",s2);$("p2").classList.toggle("off",!s2);
+  $("stp").classList.toggle("s2",s2);$("st1").className="st "+(s2?"done":"on");$("st1").querySelector("i").textContent=s2?"✓":"1";$("st2").className="st"+(s2?" on":"");
+  $("st2l").textContent=isEnroll?"Configurar OTP":nocode?"Confirmar":"Verificación";$("otp").hidden=nocode;const hn=$("exp").previousElementSibling;if(hn)hn.hidden=nocode;const ol=$("otp").previousElementSibling;if(ol&&ol.tagName==="LABEL")ol.hidden=nocode;$("enr").hidden=!isEnroll;$("e").textContent="";
+  if(s2){const u=$("u").value.trim();$("wn").textContent=u;$("av").textContent=(u[0]||"?").toUpperCase();clearOtp();setTimeout(()=>(nocode?$("b2"):boxes[0]).focus(),230);}
+  else{pre=null;enroll=null;expAt=0;nocode=false;cap();setTimeout(()=>$("p").focus(),230);}}
+function clearOtp(){boxes.forEach(b=>b.value="");}
+const otpVal=()=>boxes.map(b=>b.value).join("");
+function fill(str,from=0){const d=str.replace(/\D/g,"").slice(0,6-from).split("");d.forEach((c,i)=>boxes[from+i].value=c);const n=Math.min(from+d.length,5);boxes[n].focus();if(otpVal().length===6)$("p2").requestSubmit();}
+boxes.forEach((b,i)=>{
+  b.addEventListener("input",()=>{const v=b.value.replace(/\D/g,"");b.value="";if(v)fill(v,i);});
+  b.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!b.value&&i>0){boxes[i-1].value="";boxes[i-1].focus();e.preventDefault();}
+    else if(e.key==="ArrowLeft"&&i>0)boxes[i-1].focus();else if(e.key==="ArrowRight"&&i<5)boxes[i+1].focus();});
+  b.addEventListener("paste",e=>{e.preventDefault();fill((e.clipboardData||window.clipboardData).getData("text"),0);});
+  b.addEventListener("focus",()=>b.select());});
+$("pv").onclick=()=>{const p=$("p"),show=p.type==="password";p.type=show?"text":"password";$("pv").innerHTML=`<svg class="ic"><use href="#i-${show?"eyeoff":"eye"}"/></svg>`;$("pv").setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");};
+$("cr").onclick=()=>{cap();$("k").focus();};
+$("bk").onclick=()=>go(1);
+async function post(o){const r=await fetch("auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});return [r,await r.json()];}
+$("p1").addEventListener("submit",async ev=>{ev.preventDefault();$("e").textContent="";$("b1").disabled=true;
+  try{const [r,d]=await post({user:$("u").value,pass:$("p").value,captchaId:capId,captcha:$("k").value});
+    if(d.step==="otp"){pre=d.pre;nocode=!!d.nocode;expAt=Date.now()+5*60e3;go(2,false);return;}
+    if(d.step==="enroll"){enroll=d.enroll;expAt=Date.now()+10*60e3;$("qr").innerHTML=d.qr;$("sec").textContent=d.secret.replace(/(.{4})/g,"$1 ").trim();go(2,true);return;}
+    $("e").textContent=d.error||"Error";await cap();
+    if(/captcha/i.test(d.error||""))$("k").focus();else if(/contraseña/.test(d.error||""))$("p").select();
+  }catch(x){$("e").textContent="Sin conexión con el panel";}finally{$("b1").disabled=false;}});
+$("p2").addEventListener("submit",async ev=>{ev.preventDefault();if(!nocode&&otpVal().length<6){$("e").textContent="Escribe los 6 dígitos";return;}
+  $("e").textContent="";$("b2").disabled=true;
+  try{const [r,d]=await post({pre,enroll,code:nocode?undefined:otpVal(),trust:$("tr").checked});
+    if(d.ok){if(d.trustError)alert(d.trustError);location.href="/";return;}
+    if(d.restart){go(1);$("e").textContent=d.error;return;}
+    $("e").textContent=d.error||"Error";clearOtp();boxes[0].focus();
+  }catch(x){$("e").textContent="Sin conexión con el panel";}finally{$("b2").disabled=false;}});
+setInterval(()=>{if(!expAt)return $("exp").textContent="";const s=Math.max(0,Math.round((expAt-Date.now())/1000));$("exp").textContent=`caduca en ${s/60|0}:${String(s%60).padStart(2,"0")}`;if(!s){go(1);$("e").textContent="El paso de verificación caducó. Empieza de nuevo.";}},1000);
+fetch("auth/status").then(r=>r.json()).then(d=>{$("sub").textContent=!d.enrolled?"Primer acceso: configurarás tu OTP":d.otp?"Acceso protegido con contraseña y OTP":"Acceso protegido con contraseña";});
+cap();
+</script><p class="credit">Bison Panel · por <a href="https://github.com/JonatanHN" target="_blank" rel="noopener">JonatanHN</a></p>
+</body></html>

@@ -1,0 +1,62 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# bison-tunnel — administra el túnel de Cloudflare que usa Bison Panel
+# © 2026 JonatanHN · https://github.com/JonatanHN/S3RV3R_BISON · Apache-2.0
+#
+#   bison-tunnel setup                 crea el túnel y su servicio runit (antes: cloudflared tunnel login)
+#   bison-tunnel add <host> <puerto>   publica host (app.tudominio.com) -> 127.0.0.1:puerto
+#   bison-tunnel rm <host>             quita un host
+#   bison-tunnel ls                    lista los hosts publicados
+#
+# Variable opcional: BISON_TUNNEL (nombre del túnel en Cloudflare, por defecto "bison").
+set -e
+CF="$HOME/.cloudflared"; CFG="$CF/config.yml"; NAME="${BISON_TUNNEL:-bison}"
+export SVDIR="$PREFIX/var/service"
+
+regen() { # reconstruye config.yml a partir de hosts.list
+  ID=$(cat "$CF/tunnel-id")
+  {
+    echo "tunnel: $ID"
+    echo "credentials-file: $CF/$ID.json"
+    echo "no-autoupdate: true"
+    echo "protocol: auto"
+    echo "originRequest: {connectTimeout: 15s, noTLSVerify: false}"
+    echo "ingress:"
+    while read -r h p; do [ -n "$h" ] && printf "  - hostname: %s\n    service: http://127.0.0.1:%s\n" "$h" "$p"; done < "$CF/hosts.list"
+    echo "  - service: http_status:404"
+  } > "$CFG"
+  cloudflared tunnel ingress validate --config "$CFG" >/dev/null
+  sv restart cloudflared >/dev/null 2>&1 || sv up cloudflared >/dev/null 2>&1 || true
+}
+
+service() { # servicio runit para cloudflared (si no existe)
+  local S="$SVDIR/cloudflared"
+  [ -f "$S/run" ] && return
+  mkdir -p "$S/log"
+  cat > "$S/run" <<RUN
+#!$PREFIX/bin/sh
+exec 2>&1
+[ -f \$HOME/.cloudflared/config.yml ] || { sleep 60; exit 0; }
+exec cloudflared --no-autoupdate tunnel --config \$HOME/.cloudflared/config.yml --metrics 127.0.0.1:20241 run
+RUN
+  chmod 755 "$S/run"; ln -sf "$PREFIX/share/termux-services/svlogger" "$S/log/run"
+}
+
+case "$1" in
+  setup)
+    command -v cloudflared >/dev/null || { echo "Instala cloudflared: pkg install cloudflared"; exit 1; }
+    [ -f "$CF/cert.pem" ] || { echo "Primero inicia sesión: cloudflared tunnel login"; exit 1; }
+    if [ ! -f "$CF/tunnel-id" ]; then
+      cloudflared tunnel list -o json 2>/dev/null | grep -q "\"name\":\"$NAME\"" || cloudflared tunnel create "$NAME" >/dev/null
+      cloudflared tunnel list -o json | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const t=JSON.parse(d).find(x=>x.name===process.argv[1]);if(!t)process.exit(1);console.log(t.id)})' "$NAME" > "$CF/tunnel-id"
+    fi
+    touch "$CF/hosts.list"; chmod 600 "$CF"/*; service; regen; echo "Túnel '$NAME' listo: $(cat "$CF/tunnel-id")";;
+  add)
+    [ -n "$2" ] && [ -n "$3" ] || { echo "uso: bison-tunnel add <host> <puerto>"; exit 1; }
+    cloudflared tunnel route dns --overwrite-dns "$NAME" "$2"
+    sed -i "/^$2 /d" "$CF/hosts.list"; echo "$2 $3" >> "$CF/hosts.list"; regen; echo "OK: https://$2 -> 127.0.0.1:$3";;
+  rm)
+    [ -n "$2" ] || { echo "uso: bison-tunnel rm <host>"; exit 1; }
+    sed -i "/^$2 /d" "$CF/hosts.list"; regen; echo "Quitado $2 (borra el CNAME en Cloudflare si ya no lo usas)";;
+  ls) cat "$CF/hosts.list" 2>/dev/null || true;;
+  *) sed -n '5,8p' "$0";;
+esac
