@@ -2,7 +2,7 @@
 
 <img src="docs/img/logo.svg" width="96" alt="Bison">
 
-# Bison Panel
+# BISON PANEL
 
 **Convierte un teléfono Android en un servidor casero y adminístralo desde el navegador.**
 
